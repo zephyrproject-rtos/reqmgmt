@@ -21,7 +21,7 @@ The Zephyr RTOS shall support operation on more than one physical CPU sharing th
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-2
@@ -30,14 +30,16 @@ TYPE: Functional
 COMPONENT: Multi Core
 TITLE: Running threads on specific CPUs
 STATEMENT: >>>
-The Zephyr RTOS shall provide an interface to specify the set of CPUs on which a thread is eligible to execute.
+Where CPU affinity is enabled, the Zephyr RTOS shall provide a mechanism to pin a thread so that it runs on any CPU of a given set.
 <<<
 USER_STORY: >>>
 As a Zephyr RTOS user I want Zephyr OS to be able to specify the CPU core or the set of CPU cores on which a thread shall be executed.
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-12
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-21
@@ -46,11 +48,28 @@ TYPE: Functional
 COMPONENT: Multi Core
 TITLE: Default CPU eligibility
 STATEMENT: >>>
-When no CPU set has been specified for a thread, the Zephyr RTOS shall consider the thread eligible to execute on any CPU.
+Where CPU affinity is enabled, when no CPU or CPU set pinning has been specified for a thread, the Zephyr RTOS shall consider the thread eligible to run on any CPU.
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-12
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+
+[REQUIREMENT]
+UID: ZEP-SRS-34-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Multi Core
+TITLE: Default single-CPU assignment
+STATEMENT: >>>
+Where default single-CPU assignment is enabled, when a thread is created without an explicitly specified CPU set, the Zephyr RTOS shall restrict the thread to the first logical CPU.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-3
@@ -66,7 +85,7 @@ As a Zephyr RTOS user I want Zephyr OS to provide synchronization mechanisms bet
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-4
@@ -92,7 +111,9 @@ During kernel initialization, the Zephyr RTOS shall bring up the secondary CPUs 
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-6
@@ -105,7 +126,9 @@ Before a CPU begins to participate in thread scheduling, the Zephyr RTOS shall i
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-7
@@ -118,7 +141,11 @@ The Zephyr RTOS shall provide a mechanism to start, at run time, a CPU that is i
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-10
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-8
@@ -131,7 +158,9 @@ When starting a CPU at run time, the Zephyr RTOS shall invoke a caller-supplied 
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-10
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-9
@@ -144,7 +173,9 @@ The Zephyr RTOS shall provide a mechanism to resume a previously started CPU tha
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-10
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-10
@@ -153,11 +184,13 @@ TYPE: Functional
 COMPONENT: Multi Core
 TITLE: Concurrent scheduling across CPUs
 STATEMENT: >>>
-Where symmetric multiprocessing is enabled, the Zephyr RTOS shall schedule the highest-priority ready threads to run concurrently across the available CPUs.
+Where symmetric multiprocessing is enabled, the Zephyr RTOS shall schedule the highest-priority ready threads, longest waiting first among threads of equal priority, to run concurrently across the available CPUs.
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-11
@@ -166,11 +199,28 @@ TYPE: Functional
 COMPONENT: Multi Core
 TITLE: Inter-processor reschedule signaling
 STATEMENT: >>>
-When a scheduling change makes a thread eligible to run on a different CPU, the Zephyr RTOS shall signal that CPU to perform a reschedule, by an inter-processor interrupt where the hardware supports it.
+Where inter-processor interrupts are supported, when a scheduling change makes a thread eligible to run on a different CPU, the Zephyr RTOS shall signal that CPU by an inter-processor interrupt to perform a reschedule.
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+
+[REQUIREMENT]
+UID: ZEP-SRS-34-23
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Multi Core
+TITLE: Rescheduling without inter-processor interrupts
+STATEMENT: >>>
+Where inter-processor interrupts are not supported, when a scheduling change makes a thread eligible to run on a different CPU, the Zephyr RTOS shall perform the reschedule on that CPU at the latest when that CPU next makes a scheduling decision.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-12
@@ -183,7 +233,9 @@ Where CPU affinity is enabled, the Zephyr RTOS shall provide a mechanism to pin 
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-12
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-13
@@ -196,7 +248,9 @@ The Zephyr RTOS shall allow a thread's CPU affinity to be modified only while th
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-12
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-14
@@ -209,7 +263,9 @@ Where deferred secondary CPU boot is enabled, the Zephyr RTOS shall not bring up
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-10
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-15
@@ -222,7 +278,24 @@ Where single-CPU pin-only affinity is enabled, the Zephyr RTOS shall restrict ea
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-12
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+
+[REQUIREMENT]
+UID: ZEP-SRS-34-24
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Multi Core
+TITLE: Default CPU under single-CPU pin-only affinity
+STATEMENT: >>>
+Where single-CPU pin-only affinity is enabled, when a thread is created without an assigned CPU, the Zephyr RTOS shall assign the thread to the first logical CPU.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-16
@@ -231,11 +304,13 @@ TYPE: Functional
 COMPONENT: Multi Core
 TITLE: Selective inter-processor reschedule signaling
 STATEMENT: >>>
-Where optimized inter-processor reschedule signaling is enabled, when a thread becomes ready to run the Zephyr RTOS shall signal only those CPUs that need to reschedule in response.
+Where optimized inter-processor reschedule signaling is enabled, when a thread becomes ready to run, the Zephyr RTOS shall signal only those CPUs that need to reschedule in response.
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-17
@@ -248,7 +323,7 @@ Where the architecture supports directed inter-processor interrupts, the Zephyr 
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-18
@@ -257,11 +332,13 @@ TYPE: Functional
 COMPONENT: Multi Core
 TITLE: Reschedule signaling for affinity-constrained threads
 STATEMENT: >>>
-When a thread restricted by its CPU affinity to a subset of CPUs preempts a thread on one CPU, the Zephyr RTOS shall issue the additional reschedule signals needed for the highest-priority runnable threads to be selected across all CPUs.
+When a thread restricted by its CPU affinity to a subset of CPUs preempts a thread on one CPU, the Zephyr RTOS shall issue the additional reschedule signals needed for the highest-priority runnable threads, longest waiting first among threads of equal priority, to be selected across all CPUs.
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-19
@@ -274,4 +351,4 @@ Where coherent memory placement is enabled on a cache-incoherent multiprocessor,
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
