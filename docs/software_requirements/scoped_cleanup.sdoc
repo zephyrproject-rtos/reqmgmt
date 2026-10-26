@@ -1,0 +1,181 @@
+[DOCUMENT]
+TITLE: Scoped Cleanup
+REQ_PREFIX: ZEP-SRS-42-
+
+[GRAMMAR]
+IMPORT_FROM_FILE: software_requirements.sgra
+
+[TEXT]
+STATEMENT: >>>
+SPDX-License-Identifier: Apache-2.0
+<<<
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-1
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Scoped guard types
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism to define guard types that acquire a
+resource when a scope is entered and release it when the scope is exited.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-7
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Scoped variable types
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism to define scoped variable types, such
+that a variable of a scoped type is initialized when it is declared and a cleanup
+action is executed on it when the enclosing scope is exited.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-2
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Guards for kernel synchronization objects
+STATEMENT: >>>
+The Zephyr RTOS shall provide scoped guards for kernel mutexes and semaphores
+that acquire the object on scope entry and release it on scope exit.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-3
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Conditional guard types
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism to define conditional guard types that
+attempt to acquire a resource without waiting, report whether the acquisition
+succeeded, and release the resource on scope exit only when it was acquired.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-8
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Conditional guards for kernel synchronization objects
+STATEMENT: >>>
+The Zephyr RTOS shall provide conditional scoped guards for kernel mutexes and
+semaphores that attempt to acquire the object without waiting and release it on
+scope exit only when the acquisition succeeded.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-4
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Deferred function calls
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism to defer a function call so that it is
+executed when the enclosing scope is exited.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-5
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Cleanup on every exit path
+STATEMENT: >>>
+When a scope with registered guards or deferred calls is exited through any path,
+the Zephyr RTOS shall execute the registered release and deferred actions.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-6
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Application-defined guard types
+STATEMENT: >>>
+The Zephyr RTOS shall allow applications to define their own scoped guard types.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-9
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Block-scoped guard acquisition
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism to hold a scoped guard for the
+duration of a designated statement block.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-10
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Conditional guarded block execution
+STATEMENT: >>>
+When a conditional guard bound to a statement block is acquired successfully,
+the Zephyr RTOS shall execute the block.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-11
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Conditional guard failure action
+STATEMENT: >>>
+If the acquisition of a conditional guard bound to a statement block fails, then
+the Zephyr RTOS shall skip the block and execute the application-specified
+failure action.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
+
+[REQUIREMENT]
+UID: ZEP-SRS-42-12
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Scoped Cleanup
+TITLE: Application-defined deferred call types
+STATEMENT: >>>
+The Zephyr RTOS shall allow applications to define their own deferred call types.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-42
