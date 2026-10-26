@@ -30,20 +30,33 @@ TYPE: Functional
 COMPONENT: Kernel Object Inspection
 TITLE: Registering a kernel object for discovery
 STATEMENT: >>>
-Where kernel object inspection is enabled, the Zephyr RTOS shall provide a mechanism to register a kernel object associated with an object type so that it is reported when iterating over the objects of that type.
+Where kernel object inspection is enabled, the Zephyr RTOS shall provide a mechanism to register a kernel object at run time so that it is reported when iterating over the objects of its object type.
 <<<
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-40
 
 [REQUIREMENT]
-UID: ZEP-SRS-35-9
+UID: ZEP-SRS-35-24
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Kernel Object Inspection
-TITLE: Reporting statically defined kernel objects
+TITLE: Registering an already registered kernel object
 STATEMENT: >>>
-Where kernel object inspection is enabled for a kernel object type, the Zephyr RTOS shall report the statically defined objects of that type during iteration without requiring run-time registration.
+If a kernel object that is already registered is registered again, then the Zephyr RTOS shall keep a single registration for the object.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-40
+
+[REQUIREMENT]
+UID: ZEP-SRS-35-25
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Kernel Object Inspection
+TITLE: Registering a statically defined kernel object
+STATEMENT: >>>
+If a statically defined kernel object is registered at run time, then the Zephyr RTOS shall not add a run-time registration for the object.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -56,7 +69,20 @@ TYPE: Functional
 COMPONENT: Kernel Object Inspection
 TITLE: Kernel objects in stack storage
 STATEMENT: >>>
-If a kernel object being registered for discovery is located in a thread stack or in an interrupt stack, then the Zephyr RTOS shall not register the object.
+If a kernel object being registered at run time is located in the stack of the thread performing the registration or in an interrupt stack, then the Zephyr RTOS shall not register the object.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-40
+
+[REQUIREMENT]
+UID: ZEP-SRS-35-26
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Kernel Object Inspection
+TITLE: Registration capacity configuration
+STATEMENT: >>>
+Where kernel object inspection is enabled, the Zephyr RTOS shall support configuring at build time the maximum number of kernel objects registered at run time.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -69,7 +95,7 @@ TYPE: Functional
 COMPONENT: Kernel Object Inspection
 TITLE: Registration capacity exhausted
 STATEMENT: >>>
-If the capacity for kernel objects registered at run time is exhausted, then the Zephyr RTOS shall not register the object being registered.
+If the configured maximum number of kernel objects registered at run time is reached, then the Zephyr RTOS shall not register further kernel objects.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -102,13 +128,13 @@ RELATIONS:
   VALUE: ZEP-SYRS-40
 
 [REQUIREMENT]
-UID: ZEP-SRS-35-13
+UID: ZEP-SRS-35-27
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Kernel Object Inspection
-TITLE: Unregistering kernel objects in released memory
+TITLE: Tracking kernel object types
 STATEMENT: >>>
-Where eviction of kernel objects on memory release is enabled, the Zephyr RTOS shall unregister registered kernel objects located in memory released by a kernel memory allocator.
+Where kernel object inspection is enabled, the Zephyr RTOS shall track every kernel object type under its type identifier, whether the type is defined at build time or initialized at run time.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -121,7 +147,7 @@ TYPE: Functional
 COMPONENT: Kernel Object Inspection
 TITLE: Finding a kernel object type
 STATEMENT: >>>
-Where kernel object inspection is enabled, the Zephyr RTOS shall provide a mechanism to obtain a reference to a registered kernel object type.
+Where kernel object inspection is enabled, the Zephyr RTOS shall provide a mechanism to obtain a reference to a kernel object type from its type identifier.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -147,7 +173,7 @@ TYPE: Functional
 COMPONENT: Kernel Object Inspection
 TITLE: Iterating over kernel objects of a type
 STATEMENT: >>>
-Where kernel object inspection is enabled, the Zephyr RTOS shall provide a mechanism to iterate over all registered kernel objects of a given object type, invoking a caller-supplied function for each object.
+Where kernel object inspection is enabled, the Zephyr RTOS shall provide a mechanism to iterate over the kernel objects of a given object type, both statically defined and registered at run time, invoking a caller-supplied function for each object.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -160,7 +186,7 @@ TYPE: Functional
 COMPONENT: Kernel Object Inspection
 TITLE: Iterating without synchronization
 STATEMENT: >>>
-Where kernel object inspection is enabled, the Zephyr RTOS shall provide a mechanism to iterate over the registered kernel objects of a given object type without synchronizing with concurrent registration changes, during which such changes may or may not be reflected.
+Where kernel object inspection is enabled, the Zephyr RTOS shall provide a mechanism to iterate over the kernel objects of a given object type, both statically defined and registered at run time, without synchronizing with concurrent registration changes.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -212,7 +238,7 @@ TYPE: Functional
 COMPONENT: Kernel Object Inspection
 TITLE: Querying kernel object statistics
 STATEMENT: >>>
-Where kernel object statistics are enabled, the Zephyr RTOS shall provide a mechanism to query the run-time statistics associated with a registered kernel object.
+Where kernel object statistics are enabled, the Zephyr RTOS shall provide a mechanism to query the run-time statistics associated with a kernel object.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -225,7 +251,7 @@ TYPE: Functional
 COMPONENT: Kernel Object Inspection
 TITLE: Querying raw kernel object statistics
 STATEMENT: >>>
-Where kernel object statistics are enabled, the Zephyr RTOS shall provide a mechanism to retrieve the unprocessed statistics data associated with a registered kernel object.
+Where kernel object statistics are enabled, the Zephyr RTOS shall provide a mechanism to retrieve the unprocessed statistics data associated with a kernel object.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -238,7 +264,7 @@ TYPE: Functional
 COMPONENT: Kernel Object Inspection
 TITLE: Enabling kernel object statistics
 STATEMENT: >>>
-Where kernel object statistics are enabled, the Zephyr RTOS shall provide a mechanism to enable statistics collection for a registered kernel object.
+Where kernel object statistics are enabled, the Zephyr RTOS shall provide a mechanism to enable statistics collection for a kernel object.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -251,7 +277,7 @@ TYPE: Functional
 COMPONENT: Kernel Object Inspection
 TITLE: Disabling kernel object statistics
 STATEMENT: >>>
-Where kernel object statistics are enabled, the Zephyr RTOS shall provide a mechanism to disable statistics collection for a registered kernel object.
+Where kernel object statistics are enabled, the Zephyr RTOS shall provide a mechanism to disable statistics collection for a kernel object.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -264,7 +290,7 @@ TYPE: Functional
 COMPONENT: Kernel Object Inspection
 TITLE: Resetting kernel object statistics
 STATEMENT: >>>
-Where kernel object statistics are enabled, the Zephyr RTOS shall provide a mechanism to reset the run-time statistics associated with a registered kernel object.
+Where kernel object statistics are enabled, the Zephyr RTOS shall provide a mechanism to reset the run-time statistics associated with a kernel object.
 <<<
 RELATIONS:
 - TYPE: Parent
