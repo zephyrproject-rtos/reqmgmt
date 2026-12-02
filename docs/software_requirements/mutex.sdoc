@@ -88,7 +88,24 @@ TYPE: Functional
 COMPONENT: Mutex
 TITLE: Locking a mutex owned by another thread
 STATEMENT: >>>
-While a mutex is owned by another thread, a thread that attempts to lock it shall be blocked until the mutex becomes available or the specified timeout elapses.
+While a mutex is owned by another thread, a thread that attempts to lock it
+with a non-zero timeout shall be blocked until the mutex becomes available or
+the specified timeout elapses.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-13
+
+[REQUIREMENT]
+UID: ZEP-SRS-6-14
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mutex
+TITLE: Locking a mutex owned by another thread with a zero timeout
+STATEMENT: >>>
+If a thread attempts to lock a mutex owned by another thread with a zero
+timeout, then the Zephyr RTOS shall return an error indicating that the mutex
+is busy, without blocking the thread.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -127,7 +144,23 @@ TYPE: Functional
 COMPONENT: Mutex
 TITLE: Recursive mutex locking
 STATEMENT: >>>
-While a thread owns a mutex, the Zephyr RTOS shall allow that thread to lock the same mutex again, and shall require the thread to unlock it the same number of times before it is released.
+While a thread owns a mutex, the Zephyr RTOS shall allow that thread to lock
+the same mutex again.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-13
+
+[REQUIREMENT]
+UID: ZEP-SRS-6-20
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mutex
+TITLE: Balanced unlocking of a recursively locked mutex
+STATEMENT: >>>
+While a mutex has been locked recursively by its owner, the Zephyr RTOS shall
+keep the mutex locked until the owner has unlocked it as many times as it
+locked it.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -166,7 +199,74 @@ TYPE: Functional
 COMPONENT: Mutex
 TITLE: Priority inheritance
 STATEMENT: >>>
-While a higher-priority thread is blocked waiting on a mutex, the Zephyr RTOS shall raise the priority of the owning thread to that of the highest-priority waiting thread until the mutex is released.
+When a thread with a priority higher than the mutex owner's blocks waiting on
+the mutex, the Zephyr RTOS shall raise the owner's priority to that of the
+highest-priority waiting thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-13
+- TYPE: Parent
+  VALUE: ZEP-SRS-2-8
+
+[REQUIREMENT]
+UID: ZEP-SRS-6-15
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mutex
+TITLE: Priority inheritance ceiling
+STATEMENT: >>>
+When priority inheritance would raise a mutex owner's priority above the
+system-wide configured ceiling priority, the Zephyr RTOS shall raise the
+owner's priority only to the ceiling. Configuring the ceiling at or below the
+idle thread's priority thereby disables priority inheritance.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-13
+- TYPE: Parent
+  VALUE: ZEP-SRS-2-8
+
+[REQUIREMENT]
+UID: ZEP-SRS-6-16
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mutex
+TITLE: Owner priority recomputed when a waiter stops waiting
+STATEMENT: >>>
+When a thread stops waiting for a mutex without acquiring it, the Zephyr RTOS
+shall recompute the owner's priority from its original priority and the
+highest-priority thread still waiting on any mutex the owner holds.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-13
+
+[REQUIREMENT]
+UID: ZEP-SRS-6-17
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mutex
+TITLE: Owner priority recomputed on unlock
+STATEMENT: >>>
+When a thread unlocks a mutex, the Zephyr RTOS shall recompute that thread's
+priority from its original priority and the highest-priority thread waiting
+on any mutex it still holds.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-13
+
+[REQUIREMENT]
+UID: ZEP-SRS-6-18
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mutex
+TITLE: Priority inheritance along the ownership chain
+STATEMENT: >>>
+When the owner of a contended mutex is itself blocked waiting for another
+mutex, the Zephyr RTOS shall propagate the priority boost along the chain of
+mutex owners, covering at least the first 16 owners in the chain.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -182,6 +282,20 @@ STATEMENT: >>>
 When a mutex is released while one or more threads are waiting to lock it, the
 Zephyr RTOS shall grant ownership of the mutex to the highest-priority,
 longest-waiting thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-13
+
+[REQUIREMENT]
+UID: ZEP-SRS-6-19
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mutex
+TITLE: Mutex operations restricted to thread context
+STATEMENT: >>>
+The Zephyr RTOS shall not permit interrupt service routines to lock or unlock
+a mutex.
 <<<
 RELATIONS:
 - TYPE: Parent
