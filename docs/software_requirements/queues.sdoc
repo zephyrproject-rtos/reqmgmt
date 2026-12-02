@@ -244,3 +244,89 @@ shall release the memory allocated for it.
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-22
+
+[REQUIREMENT]
+UID: ZEP-SRS-20-23
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Queues
+TITLE: Queue remove item not in the queue
+STATEMENT: >>>
+If the data item to remove is not in the queue, then the Zephyr RTOS shall leave the queue unchanged
+and indicate that no data item was removed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-22
+
+[REQUIREMENT]
+UID: ZEP-SRS-20-24
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Queues
+TITLE: Queue insert at the front
+STATEMENT: >>>
+When a data item is inserted into a queue without a data item to insert it behind, the Zephyr RTOS
+shall place the data item at the front of the queue.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-22
+
+[REQUIREMENT]
+UID: ZEP-SRS-20-25
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Queues
+TITLE: Queue item list handover to waiting threads
+STATEMENT: >>>
+When a list of data items is appended to a queue on which threads are waiting to get and dequeue a
+data item, the Zephyr RTOS shall hand one data item to each waiting thread, in the order of the
+list, and append only the remaining data items to the queue.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-22
+
+[REQUIREMENT]
+UID: ZEP-SRS-20-26
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Queues
+TITLE: Queue invalid item list
+STATEMENT: >>>
+If a list of data items to append to a queue does not identify both its first and its last data
+item, then the Zephyr RTOS shall leave the queue unchanged and return an error indicating an invalid
+list.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-22
+
+[REQUIREMENT]
+UID: ZEP-SRS-20-27
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Queues
+TITLE: Queue peek leaves the item
+STATEMENT: >>>
+When peeking at the data item at the front or at the back of a queue, the Zephyr RTOS shall leave
+the data item in the queue.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-22
+
+[REQUIREMENT]
+UID: ZEP-SRS-20-28
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Queues
+TITLE: Queue peek at an empty queue
+STATEMENT: >>>
+When peeking at the front or at the back of an empty queue, the Zephyr RTOS shall indicate that the
+queue holds no data item.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-22
