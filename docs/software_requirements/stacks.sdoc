@@ -50,6 +50,20 @@ RELATIONS:
   VALUE: ZEP-SYRS-30
 
 [REQUIREMENT]
+UID: ZEP-SRS-30-13
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Stacks
+TITLE: Stack memory allocation failure
+STATEMENT: >>>
+If the memory of a stack that is initialized at run time with automatic allocation cannot be
+allocated, then the Zephyr RTOS shall return an error indicating insufficient memory.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-30
+
+[REQUIREMENT]
 UID: ZEP-SRS-30-4
 STATUS: Draft
 TYPE: Functional
@@ -57,6 +71,20 @@ COMPONENT: Stacks
 TITLE: Releasing a dynamically allocated stack buffer
 STATEMENT: >>>
 The Zephyr RTOS shall provide a mechanism to deallocate all resources previously allocated by a run-time stack definition.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-30
+
+[REQUIREMENT]
+UID: ZEP-SRS-30-14
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Stacks
+TITLE: Releasing a stack buffer with waiting threads
+STATEMENT: >>>
+If threads are waiting on a stack when its dynamically allocated buffer is released, then the Zephyr
+RTOS shall not release the buffer and shall return an error indicating that the stack is in use.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -76,6 +104,20 @@ RELATIONS:
   VALUE: ZEP-SYRS-30
 - TYPE: Parent
   VALUE: ZEP-SRS-30-7
+
+[REQUIREMENT]
+UID: ZEP-SRS-30-12
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Stacks
+TITLE: Handing a pushed item to a waiting thread
+STATEMENT: >>>
+When an item is pushed to a stack on which threads are waiting to pop an item, the Zephyr RTOS shall
+hand the item to the highest-priority, longest-waiting thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-30
 
 [REQUIREMENT]
 UID: ZEP-SRS-30-6
