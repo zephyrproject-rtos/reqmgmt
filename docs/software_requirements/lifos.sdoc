@@ -57,3 +57,16 @@ from a LIFO, within a timeout.
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-23
+
+[REQUIREMENT]
+UID: ZEP-SRS-23-5
+STATUS: Draft
+TYPE: Functional
+COMPONENT: LIFOs
+TITLE: LIFO initialization at run time
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism to initialize a LIFO at run time.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-23
