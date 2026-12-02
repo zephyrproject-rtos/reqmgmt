@@ -135,3 +135,30 @@ The Zephyr RTOS shall provide a mechanism to peek at the data item at the back o
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-24
+
+[REQUIREMENT]
+UID: ZEP-SRS-24-11
+STATUS: Draft
+TYPE: Functional
+COMPONENT: FIFOs
+TITLE: FIFO data item order
+STATEMENT: >>>
+When data items are dequeued from a FIFO, the Zephyr RTOS shall provide them in the order in which
+they were enqueued.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-24
+
+[REQUIREMENT]
+UID: ZEP-SRS-24-12
+STATUS: Draft
+TYPE: Functional
+COMPONENT: FIFOs
+TITLE: FIFO initialization at run time
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism to initialize a FIFO at run time.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-24
