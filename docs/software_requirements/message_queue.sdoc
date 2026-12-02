@@ -301,6 +301,20 @@ RELATIONS:
   VALUE: ZEP-SYRS-31
 
 [REQUIREMENT]
+UID: ZEP-SRS-31-27
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Purging with blocked receivers
+STATEMENT: >>>
+When a message queue is purged, the Zephyr RTOS shall unblock any threads waiting to receive a
+message from that queue and return an error to them indicating that no message was received.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
 UID: ZEP-SRS-31-15
 STATUS: Draft
 TYPE: Functional
