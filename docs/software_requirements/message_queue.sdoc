@@ -126,6 +126,20 @@ RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-31
 
+[REQUIREMENT]
+UID: ZEP-SRS-31-25
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Delivering a message to a waiting receiver
+STATEMENT: >>>
+When a message is sent to a message queue on which threads are waiting to receive a message, the
+Zephyr RTOS shall deliver the message to the highest-priority, longest-waiting thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
 [[/SECTION]]
 
 [[SECTION]]
@@ -181,6 +195,21 @@ When receiving a message from a message queue, the Zephyr RTOS shall return an e
 
 - the caller is a thread and no message becomes available in the message queue within the specified maximum time
 - the caller is an interrupt service routine and no message is available in the message queue
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
+UID: ZEP-SRS-31-26
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Accepting the message of a waiting sender
+STATEMENT: >>>
+When a message is received from a message queue on which threads are waiting to send a message, the
+Zephyr RTOS shall add the message of the highest-priority, longest-waiting thread to the back of the
+message queue.
 <<<
 RELATIONS:
 - TYPE: Parent
