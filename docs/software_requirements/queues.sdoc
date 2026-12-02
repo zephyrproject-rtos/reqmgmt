@@ -168,7 +168,8 @@ TYPE: Functional
 COMPONENT: Queues
 TITLE: Queue append unique data item
 STATEMENT: >>>
-The Zephyr RTOS shall provide a mechanism to append a data item uniquely to the queue.
+The Zephyr RTOS shall provide a mechanism to append a data item to the back of a queue only if the
+queue does not already hold that data item.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -197,6 +198,20 @@ TITLE: Queue cancel waiting thread
 STATEMENT: >>>
 The Zephyr RTOS shall provide a mechanism to cause the highest-priority, longest-waiting
 thread waiting to get an item from a queue to return as if its timeout had expired.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-22
+
+[REQUIREMENT]
+UID: ZEP-SRS-20-20
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Queues
+TITLE: Queue append unique data item already in the queue
+STATEMENT: >>>
+If a data item to append uniquely is already in the queue, then the Zephyr RTOS shall leave the
+queue unchanged and indicate that the data item was not appended.
 <<<
 RELATIONS:
 - TYPE: Parent
