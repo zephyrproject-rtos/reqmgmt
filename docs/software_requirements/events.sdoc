@@ -221,6 +221,20 @@ RELATIONS:
   VALUE: ZEP-SYRS-27
 
 [REQUIREMENT]
+UID: ZEP-SRS-27-18
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Events
+TITLE: Waiting for an empty set of events
+STATEMENT: >>>
+If a thread waits on an event object for an empty set of events, then the Zephyr RTOS shall return
+to the thread without waiting and report that no matching events were delivered.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-27
+
+[REQUIREMENT]
 UID: ZEP-SRS-27-15
 STATUS: Draft
 TYPE: Functional
