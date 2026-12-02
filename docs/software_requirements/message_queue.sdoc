@@ -90,7 +90,7 @@ TYPE: Functional
 COMPONENT: Message Queues
 TITLE: Send timeout
 STATEMENT: >>>
-When sending a message to a message queue, the Zephyr RTOS shall accept a timeout that specifies the maximum time to wait for space to become available.
+When sending a message to the back of a message queue, the Zephyr RTOS shall accept a timeout that specifies the maximum time to wait for space to become available.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -103,10 +103,24 @@ TYPE: Functional
 COMPONENT: Message Queues
 TITLE: Send timeout expiry
 STATEMENT: >>>
-When sending a message to a message queue, the Zephyr RTOS shall return an error indicating that the message was not sent when either of the following conditions is satisfied:
+When sending a message to the back of a message queue, the Zephyr RTOS shall return an error indicating that the message was not sent when either of the following conditions is satisfied:
 
 - the caller is a thread and space does not become available in the message queue within the specified maximum time
 - the caller is an interrupt service routine and no space is available in the message queue
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
+UID: ZEP-SRS-31-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Sending to the front of a full message queue
+STATEMENT: >>>
+If no space is available in a message queue when a message is sent to its front, then the Zephyr
+RTOS shall return an error indicating that the message was not sent, without waiting.
 <<<
 RELATIONS:
 - TYPE: Parent
