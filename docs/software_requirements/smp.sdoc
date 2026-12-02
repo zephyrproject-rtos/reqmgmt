@@ -21,7 +21,7 @@ The Zephyr RTOS shall support operation on more than one physical CPU sharing th
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-2
@@ -30,14 +30,16 @@ TYPE: Functional
 COMPONENT: Multi Core
 TITLE: Running threads on specific CPUs
 STATEMENT: >>>
-The Zephyr RTOS shall provide an interface to specify the set of CPUs on which a thread is eligible to execute.
+Where CPU affinity is enabled, the Zephyr RTOS shall provide a mechanism to pin a thread so that it runs on any CPU of a given set.
 <<<
 USER_STORY: >>>
 As a Zephyr RTOS user I want Zephyr OS to be able to specify the CPU core or the set of CPU cores on which a thread shall be executed.
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-12
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-21
@@ -46,11 +48,28 @@ TYPE: Functional
 COMPONENT: Multi Core
 TITLE: Default CPU eligibility
 STATEMENT: >>>
-When no CPU set has been specified for a thread, the Zephyr RTOS shall consider the thread eligible to execute on any CPU.
+Where CPU affinity is enabled, when no CPU or CPU set pinning has been specified for a thread, the Zephyr RTOS shall consider the thread eligible to run on any CPU.
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-12
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+
+[REQUIREMENT]
+UID: ZEP-SRS-34-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Multi Core
+TITLE: Default single-CPU assignment
+STATEMENT: >>>
+Where default single-CPU assignment is enabled, when a thread is created without an explicitly specified CPU set, the Zephyr RTOS shall restrict the thread to the first logical CPU.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-3
@@ -66,7 +85,7 @@ As a Zephyr RTOS user I want Zephyr OS to provide synchronization mechanisms bet
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SYRS-11
+  VALUE: ZEP-SYRS-2
 
 [REQUIREMENT]
 UID: ZEP-SRS-34-4
