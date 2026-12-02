@@ -23,9 +23,9 @@ UID: ZEP-SRS-23-2
 STATUS: Draft
 TYPE: Functional
 COMPONENT: LIFOs
-TITLE: LIFO enqueue item to the back
+TITLE: LIFO enqueue item
 STATEMENT: >>>
-The Zephyr RTOS shall provide a mechanism to enqueue a data item to the back of a LIFO (i.e. prepend).
+The Zephyr RTOS shall provide a mechanism to enqueue a data item to a LIFO.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -49,9 +49,10 @@ UID: ZEP-SRS-23-4
 STATUS: Draft
 TYPE: Functional
 COMPONENT: LIFOs
-TITLE: LIFO get and dequeue item from front
+TITLE: LIFO get and dequeue item
 STATEMENT: >>>
-The Zephyr RTOS shall provide a mechanism to get and dequeue a data item from the back of a LIFO, within a timeout.
+The Zephyr RTOS shall provide a mechanism to get and dequeue the most recently enqueued data item
+from a LIFO, within a timeout.
 <<<
 RELATIONS:
 - TYPE: Parent
