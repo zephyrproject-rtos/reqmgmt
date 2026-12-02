@@ -145,9 +145,38 @@ UID: ZEP-SRS-32-9
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Pipes
-TITLE: Operations on a closed pipe
+TITLE: Writing to a closed pipe
 STATEMENT: >>>
-When a read or write operation is attempted on a closed pipe, the Zephyr RTOS shall return an error indicating that the pipe is closed.
+When a write operation is attempted on a closed pipe, the Zephyr RTOS shall return an error
+indicating that the pipe is closed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
+UID: ZEP-SRS-32-13
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Reading from a closed pipe without data
+STATEMENT: >>>
+When a read operation is attempted on a closed pipe that holds no data, the Zephyr RTOS shall return
+an error indicating that the pipe is closed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
+UID: ZEP-SRS-32-14
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Reading the data left in a closed pipe
+STATEMENT: >>>
+When a read operation is attempted on a closed pipe that holds data, the Zephyr RTOS shall provide
+that data to the reader.
 <<<
 RELATIONS:
 - TYPE: Parent
