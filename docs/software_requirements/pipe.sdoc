@@ -63,6 +63,34 @@ RELATIONS:
   VALUE: ZEP-SYRS-32
 
 [REQUIREMENT]
+UID: ZEP-SRS-32-17
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Pipe data order
+STATEMENT: >>>
+The Zephyr RTOS shall provide the bytes read from a pipe in the order in which they were written.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
+UID: ZEP-SRS-32-20
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Delivery order to waiting readers
+STATEMENT: >>>
+When data arrives at a pipe on which multiple threads are waiting to read, the Zephyr RTOS shall
+deliver it to the highest-priority thread first, and among threads of equal priority to the thread
+that has waited longest.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
 UID: ZEP-SRS-32-5
 STATUS: Draft
 TYPE: Functional
@@ -89,6 +117,21 @@ RELATIONS:
   VALUE: ZEP-SYRS-32
 
 [REQUIREMENT]
+UID: ZEP-SRS-32-15
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Pipe partial write
+STATEMENT: >>>
+When the specified maximum time elapses, immediately so when the thread does not allow waiting,
+after only part of the requested data was written to a pipe, the Zephyr RTOS shall report the
+number of bytes written.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
 UID: ZEP-SRS-32-6
 STATUS: Draft
 TYPE: Functional
@@ -109,6 +152,21 @@ COMPONENT: Pipes
 TITLE: Pipe read timeout expiry
 STATEMENT: >>>
 When reading from a pipe, if no data becomes available within the specified maximum time, the Zephyr RTOS shall return an error indicating that no data was read.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
+UID: ZEP-SRS-32-16
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Pipe partial read
+STATEMENT: >>>
+When the specified maximum time elapses, immediately so when the thread does not allow waiting,
+after only part of the requested data was read from a pipe, the Zephyr RTOS shall report the
+number of bytes read.
 <<<
 RELATIONS:
 - TYPE: Parent
