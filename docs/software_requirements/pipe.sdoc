@@ -37,6 +37,20 @@ RELATIONS:
   VALUE: ZEP-SYRS-32
 
 [REQUIREMENT]
+UID: ZEP-SRS-32-19
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Pipe without a buffer
+STATEMENT: >>>
+The Zephyr RTOS shall support a pipe without a buffer, which transfers data from a writing thread
+only to threads waiting to read.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
 UID: ZEP-SRS-32-3
 STATUS: Draft
 TYPE: Functional
@@ -57,6 +71,34 @@ COMPONENT: Pipes
 TITLE: Reading data from a pipe
 STATEMENT: >>>
 The Zephyr RTOS shall provide a mechanism for a thread to read up to a requested number of bytes from a pipe.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
+UID: ZEP-SRS-32-17
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Pipe data order
+STATEMENT: >>>
+The Zephyr RTOS shall provide the bytes read from a pipe in the order in which they were written.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
+UID: ZEP-SRS-32-18
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Pipe transfer size limit
+STATEMENT: >>>
+If the number of bytes requested to be read from or written to a pipe exceeds the largest number of
+bytes that the operation can report, then the Zephyr RTOS shall return an error indicating that the
+size is too large.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -89,6 +131,20 @@ RELATIONS:
   VALUE: ZEP-SYRS-32
 
 [REQUIREMENT]
+UID: ZEP-SRS-32-15
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Pipe partial write
+STATEMENT: >>>
+When the specified maximum time elapses after only part of the requested data was written to a pipe,
+the Zephyr RTOS shall report the number of bytes written.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
 UID: ZEP-SRS-32-6
 STATUS: Draft
 TYPE: Functional
@@ -109,6 +165,20 @@ COMPONENT: Pipes
 TITLE: Pipe read timeout expiry
 STATEMENT: >>>
 When reading from a pipe, if no data becomes available within the specified maximum time, the Zephyr RTOS shall return an error indicating that no data was read.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
+UID: ZEP-SRS-32-16
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Pipe partial read
+STATEMENT: >>>
+When the specified maximum time elapses after only part of the requested data was read from a pipe,
+the Zephyr RTOS shall report the number of bytes read.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -145,9 +215,38 @@ UID: ZEP-SRS-32-9
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Pipes
-TITLE: Operations on a closed pipe
+TITLE: Writing to a closed pipe
 STATEMENT: >>>
-When a read or write operation is attempted on a closed pipe, the Zephyr RTOS shall return an error indicating that the pipe is closed.
+When a write operation is attempted on a closed pipe, the Zephyr RTOS shall return an error
+indicating that the pipe is closed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
+UID: ZEP-SRS-32-13
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Reading from a closed pipe without data
+STATEMENT: >>>
+When a read operation is attempted on a closed pipe that holds no data, the Zephyr RTOS shall return
+an error indicating that the pipe is closed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
+UID: ZEP-SRS-32-14
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Reading the data left in a closed pipe
+STATEMENT: >>>
+When a read operation is attempted on a closed pipe that holds data, the Zephyr RTOS shall provide
+that data to the reader.
 <<<
 RELATIONS:
 - TYPE: Parent
