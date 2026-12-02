@@ -177,7 +177,9 @@ TYPE: Functional
 COMPONENT: Semaphore
 TITLE: Semaphore count increment on release
 STATEMENT: >>>
-The Zephyr RTOS shall increment the semaphore's count upon release.
+When a semaphore is released while no thread is waiting to acquire it, the Zephyr
+RTOS shall increment the semaphore's count, unless the count is already at the
+maximum permitted count.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -196,6 +198,22 @@ the highest-priority waiting thread shall be unblocked and acquire the semaphore
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-14
+
+[REQUIREMENT]
+UID: ZEP-SRS-5-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Semaphore
+TITLE: Count unchanged on release to a waiter
+STATEMENT: >>>
+When a semaphore is released while one or more threads are waiting to acquire it,
+the Zephyr RTOS shall leave the semaphore's count unchanged.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-14
+- TYPE: Parent
+  VALUE: ZEP-SRS-5-24
 
 [REQUIREMENT]
 UID: ZEP-SRS-5-15
@@ -264,6 +282,8 @@ When a semaphore is released while its count is already at the maximum permitted
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-14
+- TYPE: Parent
+  VALUE: ZEP-SRS-5-23
 
 [REQUIREMENT]
 UID: ZEP-SRS-5-20
@@ -288,6 +308,34 @@ TITLE: Semaphore acquisition from interrupt context
 STATEMENT: >>>
 The Zephyr RTOS shall allow an interrupt service routine to acquire
 a semaphore only when no waiting is requested.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-14
+
+[REQUIREMENT]
+UID: ZEP-SRS-5-23
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Semaphore
+TITLE: Count bounded by the maximum permitted count
+STATEMENT: >>>
+The Zephyr RTOS shall keep a semaphore's count less than or equal to its
+maximum permitted count.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-14
+
+[REQUIREMENT]
+UID: ZEP-SRS-5-24
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Semaphore
+TITLE: Threads wait only on an unavailable semaphore
+STATEMENT: >>>
+While one or more threads are waiting to acquire a semaphore, the Zephyr RTOS
+shall keep the semaphore's count at zero.
 <<<
 RELATIONS:
 - TYPE: Parent
