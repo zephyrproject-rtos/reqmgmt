@@ -52,6 +52,34 @@ RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-31
 
+[REQUIREMENT]
+UID: ZEP-SRS-31-28
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Invalid size of a dynamically allocated buffer
+STATEMENT: >>>
+If the buffer size that results from the requested message size and maximum number of messages is
+zero or cannot be represented, then the Zephyr RTOS shall return an error indicating invalid values.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
+UID: ZEP-SRS-31-29
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Buffer allocation failure
+STATEMENT: >>>
+If the buffer of a message queue cannot be allocated, then the Zephyr RTOS shall return an error
+indicating insufficient memory.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
 [[/SECTION]]
 
 [[SECTION]]
