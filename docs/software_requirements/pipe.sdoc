@@ -37,6 +37,20 @@ RELATIONS:
   VALUE: ZEP-SYRS-32
 
 [REQUIREMENT]
+UID: ZEP-SRS-32-19
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Pipe without a buffer
+STATEMENT: >>>
+The Zephyr RTOS shall support a pipe without a buffer, which transfers data from a writing thread
+only to threads waiting to read.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
 UID: ZEP-SRS-32-3
 STATUS: Draft
 TYPE: Functional
@@ -70,6 +84,21 @@ COMPONENT: Pipes
 TITLE: Pipe data order
 STATEMENT: >>>
 The Zephyr RTOS shall provide the bytes read from a pipe in the order in which they were written.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-32
+
+[REQUIREMENT]
+UID: ZEP-SRS-32-18
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Pipes
+TITLE: Pipe transfer size limit
+STATEMENT: >>>
+If the number of bytes requested to be read from or written to a pipe exceeds the largest number of
+bytes that the operation can report, then the Zephyr RTOS shall return an error indicating that the
+size is too large.
 <<<
 RELATIONS:
 - TYPE: Parent
