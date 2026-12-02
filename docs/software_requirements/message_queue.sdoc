@@ -205,13 +205,41 @@ RELATIONS:
   VALUE: ZEP-SYRS-31
 
 [REQUIREMENT]
+UID: ZEP-SRS-31-23
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Peeking at an empty message queue
+STATEMENT: >>>
+If a message queue holds no message when peeking at its front, then the Zephyr RTOS shall return an
+error indicating that no message is available.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
 UID: ZEP-SRS-31-13
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Message Queues
 TITLE: Peeking at a message by index
 STATEMENT: >>>
-The Zephyr RTOS shall provide a mechanism for threads and interrupt service routines to read a message at a specified index of a message queue without removing it.
+The Zephyr RTOS shall provide a mechanism for threads and interrupt service routines to read the message at a specified index, counted from the front of a message queue, without removing it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
+UID: ZEP-SRS-31-24
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Peeking at an index without a message
+STATEMENT: >>>
+If the index specified when peeking at a message queue does not refer to a message that the message
+queue holds, then the Zephyr RTOS shall return an error indicating that no message is available.
 <<<
 RELATIONS:
 - TYPE: Parent
