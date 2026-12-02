@@ -135,6 +135,21 @@ RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-27
 
+[REQUIREMENT]
+UID: ZEP-SRS-27-17
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Events
+TITLE: Delivering events to several waiting threads
+STATEMENT: >>>
+When a modification of the events tracked by an event object satisfies the waiting conditions of
+several threads, the Zephyr RTOS shall deliver the matching events to each of these threads before
+clearing the events that any of them consumes.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-27
+
 [[/SECTION]]
 
 [[SECTION]]
@@ -213,6 +228,20 @@ COMPONENT: Events
 TITLE: Resetting events before waiting
 STATEMENT: >>>
 When a thread waits on an event object, the Zephyr RTOS shall accept an option to clear the events tracked by the event object before the wait begins.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-27
+
+[REQUIREMENT]
+UID: ZEP-SRS-27-16
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Events
+TITLE: Consuming delivered events
+STATEMENT: >>>
+When a thread waits on an event object, the Zephyr RTOS shall accept an option to clear the events
+delivered to that thread from the events tracked by the event object.
 <<<
 RELATIONS:
 - TYPE: Parent
