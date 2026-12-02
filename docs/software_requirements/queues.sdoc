@@ -182,8 +182,8 @@ TYPE: Functional
 COMPONENT: Queues
 TITLE: Queue implicit memory allocation
 STATEMENT: >>>
-The Zephyr RTOS shall provide a dedicated mechanism to implicite allocate memory from a thread when appending
-data items to a queue.
+The Zephyr RTOS shall provide a mechanism to enqueue a data item to the back or to the front of a
+queue using memory that is allocated implicitly from the resource pool of the calling thread.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -212,6 +212,34 @@ TITLE: Queue append unique data item already in the queue
 STATEMENT: >>>
 If a data item to append uniquely is already in the queue, then the Zephyr RTOS shall leave the
 queue unchanged and indicate that the data item was not appended.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-22
+
+[REQUIREMENT]
+UID: ZEP-SRS-20-21
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Queues
+TITLE: Queue implicit memory allocation failure
+STATEMENT: >>>
+If the memory to enqueue a data item with implicit memory allocation cannot be allocated, then the
+Zephyr RTOS shall leave the queue unchanged and return an error indicating insufficient memory.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-22
+
+[REQUIREMENT]
+UID: ZEP-SRS-20-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Queues
+TITLE: Queue implicit memory release
+STATEMENT: >>>
+When a data item that was enqueued with implicit memory allocation leaves the queue, the Zephyr RTOS
+shall release the memory allocated for it.
 <<<
 RELATIONS:
 - TYPE: Parent
