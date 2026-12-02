@@ -77,7 +77,8 @@ TYPE: Functional
 COMPONENT: Condition Variables
 TITLE: Wait timeout on a condition variable
 STATEMENT: >>>
-When waiting on a condition variable, the thread shall specify a timeout value.
+When a thread waits on a condition variable, the Zephyr RTOS shall accept a timeout that specifies
+the maximum time to wait for the condition variable to be signaled.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -88,9 +89,11 @@ UID: ZEP-SRS-21-7
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Condition Variables
-TITLE: Wait timeout occurence
+TITLE: Wait timeout expiry on a condition variable
 STATEMENT: >>>
-When a timeout occurs while waiting on a condition variable, the thread shall be unblocked and a timeout error shall be returned.
+When the timeout of a thread waiting on a condition variable elapses before the condition variable
+is signaled, the Zephyr RTOS shall unblock the thread and return an error indicating that the wait
+timed out.
 <<<
 RELATIONS:
 - TYPE: Parent
