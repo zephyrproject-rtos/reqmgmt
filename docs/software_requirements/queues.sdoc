@@ -23,9 +23,9 @@ UID: ZEP-SRS-20-2
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Queues
-TITLE: Queue definition at run time.
+TITLE: Queue initialization at run time
 STATEMENT: >>>
-The Zephyr RTOS shall provide a mechanism to define and initialize a queue at run time.
+The Zephyr RTOS shall provide a mechanism to initialize a queue at run time.
 <<<
 RELATIONS:
 - TYPE: Parent
