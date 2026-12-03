@@ -43,8 +43,9 @@ TYPE: Functional
 COMPONENT: Pipes
 TITLE: Pipe without a buffer
 STATEMENT: >>>
-The Zephyr RTOS shall support a pipe without a buffer, which transfers data from a writing thread
-only to threads waiting to read.
+Where thread stacks reside in memory that is coherent between processors, the Zephyr RTOS shall
+support a pipe without a buffer, which transfers data from a writing thread only to threads
+waiting to read.
 <<<
 RELATIONS:
 - TYPE: Parent
