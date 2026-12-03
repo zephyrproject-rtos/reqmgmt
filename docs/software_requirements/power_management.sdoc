@@ -481,10 +481,11 @@ UID: ZEP-SRS-13-35
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Power Management
-TITLE: Device busy during power state transition
+TITLE: Transition from an incompatible device power state
 STATEMENT: >>>
-When a device power state transition is requested while the device is changing its
-power state, the Zephyr RTOS shall return an error indicating the device is busy.
+If a device power state transition is requested while the device is not in the
+power state from which the requested transition starts, the Zephyr RTOS shall
+return an error indicating the transition is not supported.
 <<<
 RELATIONS:
 - TYPE: Parent
