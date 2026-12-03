@@ -120,6 +120,50 @@ RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-33
 
+[REQUIREMENT]
+UID: ZEP-SRS-33-15
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Polling
+TITLE: Priority-based poll event delivery
+STATEMENT: >>>
+When the condition of a poll event occurs on an object while multiple threads wait on poll events
+for that object, the Zephyr RTOS shall report the event as ready to the highest priority of these
+threads.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-33
+
+[REQUIREMENT]
+UID: ZEP-SRS-33-16
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Polling
+TITLE: Priority-based poll event delivery
+STATEMENT: >>>
+When the condition of a poll event occurs on an object while multiple threads of equal priority wait
+on poll events for that object, the Zephyr RTOS shall report the event as ready to the thread that
+has waited the longest.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-33
+
+[REQUIREMENT]
+UID: ZEP-SRS-33-17
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Polling
+TITLE: Cancelled poll wait
+STATEMENT: >>>
+When the waits on a FIFO are cancelled while threads wait on poll events for that FIFO, the Zephyr
+RTOS shall end the wait of each of these threads with an indication that the wait was cancelled.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-33
+
 [[/SECTION]]
 
 [[SECTION]]
