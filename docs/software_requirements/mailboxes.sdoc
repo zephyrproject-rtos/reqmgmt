@@ -272,3 +272,73 @@ As a Zephyr RTOS developer, I want the system to validate my inputs and return e
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-18
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Addressed Message Sending
+STATEMENT: >>>
+When sending a message, the Zephyr RTOS shall allow the sending thread to name the thread that is to
+receive the message or to allow any thread to receive it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-19
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Selective Message Reception
+STATEMENT: >>>
+When receiving a message, the Zephyr RTOS shall allow the receiving thread to name the thread whose
+message it accepts or to accept a message from any thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-20
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Message Eligibility
+STATEMENT: >>>
+The Zephyr RTOS shall deliver a message only to a receiving thread that the sending thread allows to
+receive it and that accepts messages from the sending thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-21
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Priority-Based Message Selection
+STATEMENT: >>>
+When the messages of multiple waiting sending threads are eligible for a receiving thread, the
+Zephyr RTOS shall deliver the message of the highest priority sending thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Priority-Based Message Selection
+STATEMENT: >>>
+When the messages of multiple waiting sending threads of equal priority are eligible for a receiving
+thread, the Zephyr RTOS shall deliver the message of the sending thread that has waited the longest.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
