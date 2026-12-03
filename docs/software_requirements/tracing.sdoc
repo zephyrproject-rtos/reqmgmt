@@ -83,9 +83,9 @@ UID: ZEP-SRS-10-6
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Tracing
-TITLE: Tracing Non-Interference
+TITLE: No Tracing Instrumentation When Disabled
 STATEMENT: >>>
-Zephyr shall prevent the tracing functionality from interfering with normal operations.
+Where tracing is disabled, the Zephyr RTOS shall include no tracing instrumentation in the built application.
 <<<
 USER_STORY: >>>
 As a Zephyr OS user, I want that the trace functionality do not interfere or slow down the operation system functionality.
