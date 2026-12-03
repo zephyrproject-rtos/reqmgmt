@@ -219,7 +219,7 @@ TYPE: Functional
 COMPONENT: Mailboxes
 TITLE: Priority-Based Message Delivery
 STATEMENT: >>>
-When multiple threads are waiting on an empty mailbox object, the Zephyr RTOS shall deliver the next message to the highest priority thread.
+When multiple threads are waiting on an empty mailbox object, the Zephyr RTOS shall deliver the next message to the highest priority thread that is eligible to receive it.
 <<<
 USER_STORY: >>>
 As a Zephyr RTOS developer, I want message delivery to respect thread priorities so that higher priority tasks receive messages before lower priority ones.
@@ -235,7 +235,7 @@ TYPE: Functional
 COMPONENT: Mailboxes
 TITLE: Priority-Based Message Delivery
 STATEMENT: >>>
-When multiple threads of equal priority are waiting on an empty mailbox object, the Zephyr RTOS shall deliver the next message to the thread that has waited the longest.
+When multiple threads of equal priority that are eligible to receive the next message are waiting on an empty mailbox object, the Zephyr RTOS shall deliver the next message to the thread that has waited the longest.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -268,6 +268,176 @@ The Zephyr RTOS shall handle invalid parameters by returning error codes rather 
 <<<
 USER_STORY: >>>
 As a Zephyr RTOS developer, I want the system to validate my inputs and return errors rather than crash when I provide invalid parameters so that I can develop more robust applications.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-18
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Addressed Message Sending
+STATEMENT: >>>
+When sending a message, the Zephyr RTOS shall allow the sending thread to name the thread that is to
+receive the message or to allow any thread to receive it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-19
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Selective Message Reception
+STATEMENT: >>>
+When receiving a message, the Zephyr RTOS shall allow the receiving thread to name the thread whose
+message it accepts or to accept a message from any thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-20
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Message Eligibility
+STATEMENT: >>>
+The Zephyr RTOS shall deliver a message only to a receiving thread that the sending thread allows to
+receive it and that accepts messages from the sending thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-21
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Priority-Based Message Selection
+STATEMENT: >>>
+When the messages of multiple waiting sending threads are eligible for a receiving thread, the
+Zephyr RTOS shall deliver the message of the highest priority sending thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Priority-Based Message Selection
+STATEMENT: >>>
+When the messages of multiple waiting sending threads of equal priority are eligible for a receiving
+thread, the Zephyr RTOS shall deliver the message of the sending thread that has waited the longest.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-23
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Synchronous Send Without Waiting
+STATEMENT: >>>
+If a thread sends a message synchronously without allowing the operation to wait and no eligible
+receiving thread is waiting, then the Zephyr RTOS shall return an error indicating that the message
+was not received.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-24
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Message Reception Without Waiting
+STATEMENT: >>>
+If a thread requests a message without allowing the operation to wait and no eligible message is
+available, then the Zephyr RTOS shall return an error indicating that no message was received.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-25
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Received Data Size Limit
+STATEMENT: >>>
+When a message is received, the Zephyr RTOS shall transfer no more message data than the receiving
+thread requested.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-26
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Transferred Data Size Reporting
+STATEMENT: >>>
+When a message is exchanged, the Zephyr RTOS shall report the amount of message data transferred to
+the sending thread and to the receiving thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-27
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Message Information Exchange
+STATEMENT: >>>
+When a message is exchanged, the Zephyr RTOS shall pass the application-defined information value of
+the sending thread to the receiving thread and that of the receiving thread to the sending thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-28
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Deferred Message Data Retrieval
+STATEMENT: >>>
+When a thread receives a message that carries data without retrieving the data, the Zephyr RTOS
+shall keep the synchronously sending thread blocked until the receiving thread retrieves or discards
+the data.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-29
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Discarding Message Data
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism for a thread to discard the data of a message that it
+received without retrieving the data.
 <<<
 RELATIONS:
 - TYPE: Parent
