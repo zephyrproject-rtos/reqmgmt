@@ -203,7 +203,7 @@ The Zephyr RTOS shall provide a mechanism for performing a bitwise AND operation
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-14
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-16
@@ -216,7 +216,7 @@ The Zephyr RTOS shall provide a mechanism for performing a bitwise OR operation 
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-14
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-17
@@ -229,7 +229,7 @@ The Zephyr RTOS shall provide a mechanism for performing a bitwise NAND operatio
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-14
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-18
@@ -242,7 +242,7 @@ The Zephyr RTOS shall provide a mechanism for performing a bitwise XOR operation
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-14
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-19
@@ -268,7 +268,7 @@ The Zephyr RTOS shall provide a mechanism for incrementing an atomic variable by
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-19
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-21
@@ -294,7 +294,7 @@ The Zephyr RTOS shall provide a mechanism for decrementing an atomic variable by
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-21
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-23
@@ -346,7 +346,7 @@ The Zephyr RTOS shall provide a mechanism for setting a specific bit within an a
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-25
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-27
@@ -359,7 +359,7 @@ The Zephyr RTOS shall provide a mechanism for clearing a specific bit within an 
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-25
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-28
@@ -372,7 +372,7 @@ The Zephyr RTOS shall provide a mechanism for setting a specific bit within an a
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-25
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-29
@@ -385,7 +385,7 @@ The Zephyr RTOS shall provide a mechanism for getting the state of a specific bi
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-25
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-30
@@ -398,7 +398,7 @@ The Zephyr RTOS shall provide a mechanism for setting a specific bit within an a
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-25
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-31
@@ -411,7 +411,7 @@ The Zephyr RTOS shall provide a mechanism for clearing a specific bit within an 
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-25
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-32
@@ -476,7 +476,7 @@ The Zephyr RTOS shall provide a mechanism for getting the pointer value from an 
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-35
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-37
@@ -489,7 +489,7 @@ The Zephyr RTOS shall provide a mechanism for setting an atomic pointer and retu
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-35
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-38
@@ -502,7 +502,7 @@ The Zephyr RTOS shall provide a mechanism for setting an atomic pointer to a new
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-35
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-39
@@ -515,7 +515,7 @@ The Zephyr RTOS shall provide a mechanism for setting an atomic pointer to NULL 
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-26-35
+  VALUE: ZEP-SYRS-26
 
 [REQUIREMENT]
 UID: ZEP-SRS-26-40

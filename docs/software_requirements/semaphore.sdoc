@@ -212,8 +212,6 @@ the Zephyr RTOS shall leave the semaphore's count unchanged.
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-14
-- TYPE: Parent
-  VALUE: ZEP-SRS-5-24
 
 [REQUIREMENT]
 UID: ZEP-SRS-5-15
@@ -282,8 +280,6 @@ When a semaphore is released while its count is already at the maximum permitted
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-14
-- TYPE: Parent
-  VALUE: ZEP-SRS-5-23
 
 [REQUIREMENT]
 UID: ZEP-SRS-5-20
