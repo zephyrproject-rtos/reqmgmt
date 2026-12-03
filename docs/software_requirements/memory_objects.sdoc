@@ -660,3 +660,58 @@ to wait for sufficient memory to become available.
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-50
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap block exclusivity
+STATEMENT: >>>
+The Zephyr RTOS shall not allocate the memory of an allocated heap block to another allocation until
+the block is released.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-51
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap free memory merging
+STATEMENT: >>>
+When adjacent heap blocks have been released, the Zephyr RTOS shall make their combined memory
+available to a single allocation.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-52
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap reallocation to zero bytes
+STATEMENT: >>>
+When a heap block is resized to zero bytes, the Zephyr RTOS shall release the block.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-53
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap reallocation failure
+STATEMENT: >>>
+If a heap block cannot be resized, then the Zephyr RTOS shall report that the reallocation failed
+and leave the block and its contents unchanged.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
