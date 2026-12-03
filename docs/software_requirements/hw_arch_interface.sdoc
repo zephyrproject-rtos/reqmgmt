@@ -65,8 +65,8 @@ TYPE: Functional
 COMPONENT: Hardware Architecture Interface
 TITLE: 32-bit and 64-bit architectures
 STATEMENT: >>>
-The Zephyr RTOS shall support processor architectures with 32-bit and with 64-bit
-native word sizes.
+The Zephyr RTOS shall provide its kernel functionality on processor architectures
+with 32-bit and with 64-bit native word sizes.
 <<<
 RELATIONS:
 - TYPE: Parent
