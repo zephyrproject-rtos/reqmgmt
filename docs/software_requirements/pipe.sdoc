@@ -43,8 +43,8 @@ TYPE: Functional
 COMPONENT: Pipes
 TITLE: Pipe without a buffer
 STATEMENT: >>>
-For every pipe initialization mechanism, the Zephyr RTOS shall support initializing a pipe without
-a buffer.
+Where thread stacks reside in memory that is coherent between processors, the Zephyr RTOS shall
+support initializing a pipe without a buffer with every pipe initialization mechanism.
 <<<
 RELATIONS:
 - TYPE: Parent
