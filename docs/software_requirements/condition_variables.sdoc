@@ -38,7 +38,7 @@ TYPE: Functional
 COMPONENT: Condition Variables
 TITLE: Signal one waiting thread
 STATEMENT: >>>
-The Zephyr RTOS shall provide a mechanism to signal the highest priority waiting thread when a condition is met.
+The Zephyr RTOS shall provide a mechanism to signal a single thread waiting on a condition variable.
 <<<
 RELATIONS:
 - TYPE: Parent
