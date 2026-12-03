@@ -266,7 +266,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: ZEP-SRS-8-17
-STATUS: Draft
+STATUS: Retired
 TYPE: Functional
 COMPONENT: Memory Protection
 TITLE: Granting threads access to specific memory
