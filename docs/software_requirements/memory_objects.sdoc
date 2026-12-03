@@ -604,3 +604,31 @@ Where eviction of kernel objects on memory release is enabled, the Zephyr RTOS s
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-46
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap zero-initialized allocation
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism to allocate from a heap a block of memory for an array of
+elements with the contents of the block set to zero.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-47
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap array allocation size overflow
+STATEMENT: >>>
+If the total size of an array to allocate from a heap cannot be represented, then the Zephyr RTOS
+shall report that the allocation failed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
