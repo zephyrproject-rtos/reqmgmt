@@ -342,3 +342,32 @@ thread, the Zephyr RTOS shall deliver the message of the sending thread that has
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-23
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Synchronous Send Without Waiting
+STATEMENT: >>>
+If a thread sends a message synchronously without allowing the operation to wait and no eligible
+receiving thread is waiting, then the Zephyr RTOS shall return an error indicating that the message
+was not received.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-24
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Message Reception Without Waiting
+STATEMENT: >>>
+If a thread requests a message without allowing the operation to wait and no eligible message is
+available, then the Zephyr RTOS shall return an error indicating that no message was received.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
