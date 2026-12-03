@@ -24,7 +24,7 @@ TYPE: Functional
 COMPONENT: Memory Protection
 TITLE: Memory Protection
 STATEMENT: >>>
-The Zephyr RTOS shall support memory protection features to isolate a thread's memory region.
+Where memory protection hardware is present, the Zephyr RTOS shall use it to enforce the restrictions on memory access by threads.
 <<<
 USER_STORY: >>>
 As a Zephyr RTOS user I want memory to be allocated and protected to my application threads preventing mistakenly access to foreign memory as far as the hardware allows.
