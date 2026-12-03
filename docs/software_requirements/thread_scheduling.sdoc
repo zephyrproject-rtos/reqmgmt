@@ -134,8 +134,6 @@ When a scheduling decision is made on a CPU, the Zephyr RTOS shall select as the
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-16
-- TYPE: Parent
-  VALUE: ZEP-SYRS-12
 
 [REQUIREMENT]
 UID: ZEP-SRS-2-13
