@@ -533,7 +533,7 @@ TYPE: Functional
 COMPONENT: Work Queues
 TITLE: Rescheduling a queued or running delayable work item
 STATEMENT: >>>
-If a delayable work item is rescheduled with a non-zero delay while it is queued or running, then the Zephyr RTOS shall leave that execution unaffected and schedule an additional submission of the work item after the new delay.
+If a delayable work item is rescheduled with a non-zero delay while it is queued or running, then the Zephyr RTOS shall leave that execution unaffected and submit the work item after the new delay.
 <<<
 RELATIONS:
 - TYPE: Parent
