@@ -189,7 +189,7 @@ without detailed knowledge of the platform architecture and programming model.
 
 [REQUIREMENT]
 UID: ZEP-SYRS-20
-STATUS: Draft
+STATUS: Retired
 TYPE: Functional
 COMPONENT: Interrupts
 TITLE: Direct ISR, Platform Specific helpers.
