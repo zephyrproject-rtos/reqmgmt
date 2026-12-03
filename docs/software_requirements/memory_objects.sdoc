@@ -632,3 +632,31 @@ shall report that the allocation failed.
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-48
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap allocation retry after free
+STATEMENT: >>>
+When memory is released to a heap while threads wait to allocate from that heap, the Zephyr RTOS
+shall let each of these threads attempt its allocation again.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-49
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap reallocation timeout
+STATEMENT: >>>
+When resizing a heap block, the Zephyr RTOS shall accept a timeout that specifies the maximum time
+to wait for sufficient memory to become available.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
