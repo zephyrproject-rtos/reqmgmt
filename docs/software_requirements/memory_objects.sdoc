@@ -17,7 +17,7 @@ TYPE: Functional
 COMPONENT: Memory Objects
 TITLE: Dynamic Memory Allocation
 STATEMENT: >>>
-The Zephyr RTOS shall allow threads to dynamically allocate variable-sized memory regions from a specified range of memory.
+When memory is dynamically allocated from a heap, the Zephyr RTOS shall provide the allocation from within the range of memory specified when the heap was defined.
 <<<
 USER_STORY: >>>
 As a Zephyr RTOS user I want my application to be able to dynamically allocate memory of a application defined size.
