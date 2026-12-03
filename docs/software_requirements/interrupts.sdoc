@@ -197,7 +197,20 @@ TYPE: Functional
 COMPONENT: Interrupts
 TITLE: Multi-level interrupts
 STATEMENT: >>>
-The Zephyr RTOS shall support multi-level preemptive interrupt priorities, when supported by hardware.
+Where the hardware provides cascaded interrupt controllers, the Zephyr RTOS shall support connecting and servicing interrupts across multiple controller levels.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-7
+
+[REQUIREMENT]
+UID: ZEP-SRS-7-17
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Interrupts
+TITLE: Interrupt priority nesting
+STATEMENT: >>>
+Where supported by hardware, the Zephyr RTOS shall allow an interrupt of higher priority to preempt the servicing of a lower priority interrupt.
 <<<
 RELATIONS:
 - TYPE: Parent
