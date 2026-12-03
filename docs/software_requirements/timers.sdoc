@@ -245,3 +245,31 @@ Where timer observers are enabled, the Zephyr RTOS shall provide a mechanism to 
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-18
+
+[REQUIREMENT]
+UID: ZEP-SRS-4-19
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Timers
+TITLE: Timer restart
+STATEMENT: >>>
+When a running timer is started, the Zephyr RTOS shall cancel the pending expiration of the timer
+and start it with the new duration and period.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-18
+
+[REQUIREMENT]
+UID: ZEP-SRS-4-20
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Timers
+TITLE: Timer start with an unlimited duration
+STATEMENT: >>>
+If a timer is started with a duration that never elapses, then the Zephyr RTOS shall leave the timer
+in its current state.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-18
