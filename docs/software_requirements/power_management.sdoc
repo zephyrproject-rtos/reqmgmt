@@ -286,8 +286,9 @@ TYPE: Functional
 COMPONENT: Power Management
 TITLE: Wake-up latency constraint enforcement
 STATEMENT: >>>
-While a wake-up latency constraint is active, the Zephyr RTOS shall not enter a
-system power state whose wake-up latency exceeds the constraint.
+Where the default power management policy is used, while a wake-up latency
+constraint is active, the Zephyr RTOS shall not enter a system power state whose
+wake-up latency exceeds the constraint.
 <<<
 RELATIONS:
 - TYPE: Parent
