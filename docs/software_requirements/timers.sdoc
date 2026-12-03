@@ -273,3 +273,30 @@ in its current state.
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-18
+
+[REQUIREMENT]
+UID: ZEP-SRS-4-21
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Timers
+TITLE: One-shot timer expiration
+STATEMENT: >>>
+When a timer that was started without a period expires, the Zephyr RTOS shall stop the timer.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-18
+
+[REQUIREMENT]
+UID: ZEP-SRS-4-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Timers
+TITLE: Periodic timer expiration
+STATEMENT: >>>
+When a timer that was started with a period expires, the Zephyr RTOS shall schedule the next
+expiration of the timer one period later.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-18
