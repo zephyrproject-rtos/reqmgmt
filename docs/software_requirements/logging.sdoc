@@ -31,9 +31,9 @@ UID: ZEP-SRS-11-2
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Logging
-TITLE: Logs available for post processing
+TITLE: Structured log messages
 STATEMENT: >>>
-The Zephyr RTOS logging shall produce logs that are capable of being post processed.
+The Zephyr RTOS logging shall record in each log message its source, its severity level and a timestamp.
 <<<
 USER_STORY: >>>
 As a Zephyr RTOS user I want the logging information to be stored in a format which allows to be read possibly converted or displayed by COTS tools.
