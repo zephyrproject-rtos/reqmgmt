@@ -172,6 +172,7 @@ COMPONENT: Exception and Error Handling
 TITLE: Fatal errors in interrupt context are unrecoverable
 STATEMENT: >>>
 If a fatal error other than a thread stack overflow occurs in interrupt context,
+and the architecture can detect that the error occurred in interrupt context,
 then the Zephyr RTOS shall treat the error as unrecoverable.
 <<<
 RELATIONS:
