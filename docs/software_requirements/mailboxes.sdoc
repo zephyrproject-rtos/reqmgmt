@@ -371,3 +371,74 @@ available, then the Zephyr RTOS shall return an error indicating that no message
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-25
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Received Data Size Limit
+STATEMENT: >>>
+When a message is received, the Zephyr RTOS shall transfer no more message data than the receiving
+thread requested.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-26
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Transferred Data Size Reporting
+STATEMENT: >>>
+When a message is exchanged, the Zephyr RTOS shall report the amount of message data transferred to
+the sending thread and to the receiving thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-27
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Message Information Exchange
+STATEMENT: >>>
+When a message is exchanged, the Zephyr RTOS shall pass the application-defined information value of
+the sending thread to the receiving thread and that of the receiving thread to the sending thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-28
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Deferred Message Data Retrieval
+STATEMENT: >>>
+When a thread receives a message that carries data without retrieving the data, the Zephyr RTOS
+shall keep the synchronously sending thread blocked until the receiving thread retrieves or discards
+the data.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
+
+[REQUIREMENT]
+UID: ZEP-SRS-25-29
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mailboxes
+TITLE: Discarding Message Data
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism for a thread to discard the data of a message that it
+received without retrieving the data.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-25
