@@ -111,9 +111,9 @@ UID: ZEP-SRS-18-7
 STATUS: Draft
 TYPE: Functional
 COMPONENT: C Library
-TITLE: I/O based interface
+TITLE: File descriptor input and output
 STATEMENT: >>>
-The Zephyr RTOS shall support a file I/O based interface for driver communication.
+The Zephyr RTOS shall support performing read and write operations through file descriptors on the objects they refer to.
 <<<
 USER_STORY: >>>
 As a Zephyr RTOS user, I want to be able to use File I/O functions.
