@@ -102,8 +102,6 @@ The Zephyr RTOS shall provide a mechanism to add a new item on top of the stack.
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-30
-- TYPE: Parent
-  VALUE: ZEP-SRS-30-7
 
 [REQUIREMENT]
 UID: ZEP-SRS-30-12
@@ -131,8 +129,6 @@ The Zephyr RTOS shall provide a mechanism to retrieve the current item from the 
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-30
-- TYPE: Parent
-  VALUE: ZEP-SRS-30-9
 
 [REQUIREMENT]
 UID: ZEP-SRS-30-7

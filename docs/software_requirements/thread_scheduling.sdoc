@@ -349,6 +349,6 @@ Where time slicing is enabled, the Zephyr RTOS shall exempt threads whose priori
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ZEP-SRS-2-11
+  VALUE: ZEP-SYRS-16
 
 [[/SECTION]]
