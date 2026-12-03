@@ -250,10 +250,11 @@ UID: ZEP-SRS-28-17
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Kernel Timing
-TITLE: Suspension duration saturation
+TITLE: Remaining suspension time saturation
 STATEMENT: >>>
-When a requested suspension duration exceeds the representable timeout range, the
-Zephyr RTOS shall saturate the timeout at the maximum representable value.
+When a thread's suspension ends early and the remaining duration exceeds the range
+representable in the reporting unit, the Zephyr RTOS shall report the remaining
+duration as the maximum representable value.
 <<<
 RELATIONS:
 - TYPE: Parent
