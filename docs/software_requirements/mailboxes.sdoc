@@ -219,7 +219,7 @@ TYPE: Functional
 COMPONENT: Mailboxes
 TITLE: Priority-Based Message Delivery
 STATEMENT: >>>
-When multiple threads are waiting on an empty mailbox object, the Zephyr RTOS shall deliver the next message to the highest priority thread.
+When multiple threads are waiting on an empty mailbox object, the Zephyr RTOS shall deliver the next message to the highest priority thread that is eligible to receive it.
 <<<
 USER_STORY: >>>
 As a Zephyr RTOS developer, I want message delivery to respect thread priorities so that higher priority tasks receive messages before lower priority ones.
@@ -235,7 +235,7 @@ TYPE: Functional
 COMPONENT: Mailboxes
 TITLE: Priority-Based Message Delivery
 STATEMENT: >>>
-When multiple threads of equal priority are waiting on an empty mailbox object, the Zephyr RTOS shall deliver the next message to the thread that has waited the longest.
+When multiple threads of equal priority that are eligible to receive the next message are waiting on an empty mailbox object, the Zephyr RTOS shall deliver the next message to the thread that has waited the longest.
 <<<
 RELATIONS:
 - TYPE: Parent
