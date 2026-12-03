@@ -94,7 +94,7 @@ TYPE: Functional
 COMPONENT: Mailboxes
 TITLE: Synchronous Send Timeout Handling
 STATEMENT: >>>
-If the synchronous message send operation times out before a receiver processes the message, the Zephyr RTOS shall return an timeout error code to the sending thread.
+If no thread receives the message before a synchronous message send operation times out, the Zephyr RTOS shall return a timeout error code to the sending thread.
 <<<
 USER_STORY: >>>
 As a Zephyr RTOS developer, I want to be able to limit how long my thread waits for a message to be received so that I can implement fallback behavior if communication takes too long.
