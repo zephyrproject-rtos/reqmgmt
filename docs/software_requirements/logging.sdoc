@@ -49,7 +49,7 @@ TYPE: Functional
 COMPONENT: Logging
 TITLE: Formatting log messages
 STATEMENT: >>>
-The Zephyr RTOS logging shall support formatting of log messages to enable filtering.
+The Zephyr RTOS logging shall support formatting of log messages.
 <<<
 USER_STORY: >>>
 As a Zephyr RTOS user I want to be able my application to format texts (printf alike) into the log message.
