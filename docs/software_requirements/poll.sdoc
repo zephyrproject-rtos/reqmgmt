@@ -78,6 +78,48 @@ RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-33
 
+[REQUIREMENT]
+UID: ZEP-SRS-33-12
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Polling
+TITLE: Poll wait with ready events
+STATEMENT: >>>
+When one or more poll events are ready at the time a thread starts to wait on a set of poll events,
+the Zephyr RTOS shall complete the wait without blocking the thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-33
+
+[REQUIREMENT]
+UID: ZEP-SRS-33-13
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Polling
+TITLE: Poll wait expiry
+STATEMENT: >>>
+If no poll event of the set becomes ready within the specified time, then the Zephyr RTOS shall
+return an error indicating that no event is ready.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-33
+
+[REQUIREMENT]
+UID: ZEP-SRS-33-14
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Polling
+TITLE: Ignored poll events
+STATEMENT: >>>
+The Zephyr RTOS shall allow a poll event of a set to be marked as ignored so that a wait on the set
+does not wait for that event.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-33
+
 [[/SECTION]]
 
 [[SECTION]]
