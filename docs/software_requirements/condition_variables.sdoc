@@ -135,7 +135,7 @@ TYPE: Functional
 COMPONENT: Condition Variables
 TITLE: Release mutex on wait
 STATEMENT: >>>
-When a thread waits on a condition variable, the Zephyr RTOS shall atomically release the associated mutex while the thread is blocked and re-acquire it before the thread resumes.
+When a thread waits on a condition variable while it holds the associated mutex locked exactly once, the Zephyr RTOS shall atomically release the mutex while the thread is blocked and re-acquire it before the thread resumes.
 <<<
 RELATIONS:
 - TYPE: Parent
