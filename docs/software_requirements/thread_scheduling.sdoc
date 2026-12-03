@@ -301,7 +301,7 @@ TYPE: Functional
 COMPONENT: Thread Scheduling
 TITLE: Deferred interrupt processing thread priorities
 STATEMENT: >>>
-Where deferred interrupt processing threads are configured, the Zephyr RTOS shall reserve the highest thread priorities for them.
+Where deferred interrupt processing thread priorities are configured, the Zephyr RTOS shall schedule a thread whose priority is among the configured number of highest cooperative priorities ahead of all other threads, including cooperative threads.
 <<<
 RELATIONS:
 - TYPE: Parent
