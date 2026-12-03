@@ -233,7 +233,7 @@ UID: ZEP-SRS-25-15
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Mailboxes
-TITLE: Priority-Based Message Delivery
+TITLE: Message Delivery Order Among Equal Priority Receivers
 STATEMENT: >>>
 When multiple threads of equal priority that are eligible to receive the next message are waiting on an empty mailbox object, the Zephyr RTOS shall deliver the next message to the thread that has waited the longest.
 <<<
@@ -334,7 +334,7 @@ UID: ZEP-SRS-25-22
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Mailboxes
-TITLE: Priority-Based Message Selection
+TITLE: Message Selection Order Among Equal Priority Senders
 STATEMENT: >>>
 When the messages of multiple waiting sending threads of equal priority are eligible for a receiving
 thread, the Zephyr RTOS shall deliver the message of the sending thread that has waited the longest.

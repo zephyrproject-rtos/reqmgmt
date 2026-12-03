@@ -140,7 +140,7 @@ UID: ZEP-SRS-33-16
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Polling
-TITLE: Priority-based poll event delivery
+TITLE: Poll event delivery order among equal priorities
 STATEMENT: >>>
 When the condition of a poll event occurs on an object while multiple threads of equal priority wait
 on poll events for that object, the Zephyr RTOS shall report the event as ready to the thread that
