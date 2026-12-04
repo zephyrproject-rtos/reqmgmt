@@ -184,8 +184,8 @@ TYPE: Functional
 COMPONENT: Mutex
 TITLE: Priority inheritance
 STATEMENT: >>>
-While a higher-priority thread is blocked waiting on a mutex, the Zephyr RTOS
-shall raise the priority of the owning thread to that of the highest-priority
+When a thread starts waiting on a mutex whose owner has a lower priority, the
+Zephyr RTOS shall raise the priority of the owning thread to that of the
 waiting thread.
 <<<
 RELATIONS:
