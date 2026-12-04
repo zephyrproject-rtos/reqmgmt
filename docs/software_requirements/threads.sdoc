@@ -54,6 +54,51 @@ RELATIONS:
   VALUE: ZEP-SYRS-16
 
 [REQUIREMENT]
+UID: ZEP-SRS-1-36
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Suspended thread is not scheduled
+STATEMENT: >>>
+While a thread is suspended, the Zephyr RTOS shall not select the thread as the current thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
+UID: ZEP-SRS-1-37
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Suspending a thread that executes on another CPU
+STATEMENT: >>>
+When a thread that is executing on another CPU is suspended, the Zephyr RTOS shall return to the caller only after the thread has stopped executing.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
+UID: ZEP-SRS-1-38
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Suspending a waiting thread
+STATEMENT: >>>
+When a thread that is waiting for an event or a timeout is suspended, the Zephyr RTOS shall keep the wait and the timeout in effect.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
 UID: ZEP-SRS-1-4
 STATUS: Draft
 TYPE: Functional
