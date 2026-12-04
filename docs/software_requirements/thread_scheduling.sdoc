@@ -91,6 +91,32 @@ RELATIONS:
   VALUE: ZEP-SYRS-17
 
 [REQUIREMENT]
+UID: ZEP-SRS-2-30
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Thread Scheduling
+TITLE: Scheduling after a priority change
+STATEMENT: >>>
+When the priority of a thread changes, the Zephyr RTOS shall re-evaluate the scheduling decision in accordance with the scheduling rules.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-17
+
+[REQUIREMENT]
+UID: ZEP-SRS-2-31
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Thread Scheduling
+TITLE: Priority change of a waiting thread
+STATEMENT: >>>
+When the priority of a thread that is waiting on a kernel object changes, the Zephyr RTOS shall order the thread among the threads waiting on that object according to its new priority.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-17
+
+[REQUIREMENT]
 UID: ZEP-SRS-2-10
 STATUS: Draft
 TYPE: Functional
