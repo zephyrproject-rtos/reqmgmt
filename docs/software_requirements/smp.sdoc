@@ -193,6 +193,21 @@ RELATIONS:
   VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
+UID: ZEP-SRS-34-25
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Multi Core
+TITLE: Thread executes on one CPU at a time
+STATEMENT: >>>
+Where symmetric multiprocessing is enabled, the Zephyr RTOS shall execute a thread on at most one CPU at any time.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+
+[REQUIREMENT]
 UID: ZEP-SRS-34-11
 STATUS: Draft
 TYPE: Functional
