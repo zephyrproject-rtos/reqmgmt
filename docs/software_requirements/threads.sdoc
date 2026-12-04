@@ -219,6 +219,21 @@ RELATIONS:
   VALUE: ZEP-SYRS-16
 
 [REQUIREMENT]
+UID: ZEP-SRS-1-44
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Abort takes precedence over suspension
+STATEMENT: >>>
+If a thread is suspended before a request to abort it has completed, then the Zephyr RTOS shall still terminate the thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
 UID: ZEP-SRS-1-7
 STATUS: Draft
 TYPE: Functional
