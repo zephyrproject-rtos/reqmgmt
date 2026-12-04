@@ -440,6 +440,36 @@ RELATIONS:
   VALUE: ZEP-SYRS-16
 
 [REQUIREMENT]
+UID: ZEP-SRS-1-45
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Termination releases waiting threads
+STATEMENT: >>>
+When a thread terminates, the Zephyr RTOS shall make ready every thread that is waiting for the termination of that thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
+UID: ZEP-SRS-1-46
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Waiting for a terminated thread
+STATEMENT: >>>
+If the thread to wait for has already terminated, then the Zephyr RTOS shall return to the caller without waiting.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
 UID: ZEP-SRS-1-21
 STATUS: Draft
 TYPE: Functional
