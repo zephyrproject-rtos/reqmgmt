@@ -238,6 +238,21 @@ RELATIONS:
   VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
+UID: ZEP-SRS-34-26
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Multi Core
+TITLE: Preempted thread among threads of equal priority
+STATEMENT: >>>
+Where symmetric multiprocessing is enabled, when the current thread is preempted, the Zephyr RTOS shall select it again only after the threads of the same priority that were ready when it was preempted.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+
+[REQUIREMENT]
 UID: ZEP-SRS-34-12
 STATUS: Draft
 TYPE: Functional
