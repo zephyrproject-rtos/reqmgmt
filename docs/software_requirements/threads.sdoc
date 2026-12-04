@@ -174,6 +174,51 @@ RELATIONS:
   VALUE: ZEP-SYRS-16
 
 [REQUIREMENT]
+UID: ZEP-SRS-1-41
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Aborted thread does not execute again
+STATEMENT: >>>
+When a thread is aborted, the Zephyr RTOS shall permanently stop the execution of the thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
+UID: ZEP-SRS-1-42
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Aborting a waiting thread
+STATEMENT: >>>
+When a thread that is waiting for an event or a timeout is aborted, the Zephyr RTOS shall cancel the wait and the timeout.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
+UID: ZEP-SRS-1-43
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Aborting a thread that executes on another CPU
+STATEMENT: >>>
+When a thread that is executing on another CPU is aborted, the Zephyr RTOS shall return to the caller only after the thread has stopped executing.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
 UID: ZEP-SRS-1-7
 STATUS: Draft
 TYPE: Functional
