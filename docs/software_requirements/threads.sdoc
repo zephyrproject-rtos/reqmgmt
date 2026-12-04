@@ -114,6 +114,36 @@ RELATIONS:
   VALUE: ZEP-SYRS-16
 
 [REQUIREMENT]
+UID: ZEP-SRS-1-39
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Resumed thread becomes ready
+STATEMENT: >>>
+When a suspended thread is resumed, the Zephyr RTOS shall make the thread ready unless it is still waiting for an event or a timeout.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
+UID: ZEP-SRS-1-40
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Resuming a thread that is not suspended
+STATEMENT: >>>
+If a thread that is not suspended is resumed, then the Zephyr RTOS shall leave the state of the thread unchanged.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
 UID: ZEP-SRS-1-5
 STATUS: Draft
 TYPE: Functional
