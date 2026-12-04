@@ -207,6 +207,20 @@ RELATIONS:
   VALUE: ZEP-SYRS-13
 
 [REQUIREMENT]
+UID: ZEP-SRS-6-21
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mutex
+TITLE: Original priority of a mutex owner
+STATEMENT: >>>
+When a thread that holds no mutex locks a mutex, the Zephyr RTOS shall record
+the priority the thread has at that time as its original priority.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-13
+
+[REQUIREMENT]
 UID: ZEP-SRS-6-16
 STATUS: Draft
 TYPE: Functional
