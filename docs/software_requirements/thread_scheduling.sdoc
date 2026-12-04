@@ -168,7 +168,7 @@ TYPE: Functional
 COMPONENT: Thread Scheduling
 TITLE: Scheduling threads of equal priority
 STATEMENT: >>>
-When two or more ready threads share the same priority, the Zephyr RTOS shall select among them the thread that has been ready the longest.
+When two or more ready threads share the same priority, the Zephyr RTOS shall select among them the thread that became ready at that priority first.
 <<<
 RELATIONS:
 - TYPE: Parent
