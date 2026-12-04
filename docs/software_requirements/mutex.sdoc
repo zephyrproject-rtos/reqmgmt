@@ -211,11 +211,26 @@ UID: ZEP-SRS-6-16
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Mutex
-TITLE: Owner priority recomputed when a waiter stops waiting
+TITLE: Owner priority recomputed when a wait times out
 STATEMENT: >>>
-When a thread stops waiting for a mutex without acquiring it, the Zephyr RTOS
-shall recompute the owner's priority from its original priority and the
-highest-priority thread still waiting on any mutex the owner holds.
+When a thread's wait for a mutex times out, the Zephyr RTOS shall recompute
+the owner's priority from its original priority and the highest-priority
+thread still waiting on any mutex the owner holds, at the latest when the
+thread whose wait timed out next executes.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-13
+
+[REQUIREMENT]
+UID: ZEP-SRS-6-20
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mutex
+TITLE: Owner priority when a waiting thread is aborted
+STATEMENT: >>>
+When a thread that is waiting for a mutex is aborted, the Zephyr RTOS shall
+leave the priority of the mutex owner unchanged.
 <<<
 RELATIONS:
 - TYPE: Parent
