@@ -178,6 +178,20 @@ RELATIONS:
   VALUE: ZEP-SYRS-13
 
 [REQUIREMENT]
+UID: ZEP-SRS-6-23
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mutex
+TITLE: Mutex owned by an aborted thread
+STATEMENT: >>>
+When the owner of a mutex is aborted, the Zephyr RTOS shall leave the mutex
+locked.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-13
+
+[REQUIREMENT]
 UID: ZEP-SRS-6-12
 STATUS: Draft
 TYPE: Functional
