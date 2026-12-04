@@ -281,6 +281,21 @@ RELATIONS:
   VALUE: ZEP-SYRS-13
 
 [REQUIREMENT]
+UID: ZEP-SRS-6-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Mutex
+TITLE: Ownership chain when a wait times out
+STATEMENT: >>>
+When a thread's wait for a mutex times out, the Zephyr RTOS shall leave
+unchanged the priority of every thread in the ownership chain other than the
+owner of that mutex.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-13
+
+[REQUIREMENT]
 UID: ZEP-SRS-6-13
 STATUS: Draft
 TYPE: Functional
