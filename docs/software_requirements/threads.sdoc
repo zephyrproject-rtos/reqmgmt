@@ -543,6 +543,21 @@ RELATIONS:
   VALUE: ZEP-SYRS-16
 
 [REQUIREMENT]
+UID: ZEP-SRS-1-47
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Threads
+TITLE: Thread storage after termination
+STATEMENT: >>>
+When the Zephyr RTOS reports to a caller that a thread has terminated, the Zephyr RTOS shall have ceased all use of the stack and the thread object of that thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+
+[REQUIREMENT]
 UID: ZEP-SRS-1-26
 STATUS: Draft
 TYPE: Functional
