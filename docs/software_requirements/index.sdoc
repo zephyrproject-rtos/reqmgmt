@@ -20,6 +20,9 @@ FILE: c_library.sdoc
 FILE: condition_variables.sdoc
 
 [DOCUMENT_FROM_FILE]
+FILE: cpu_idling.sdoc
+
+[DOCUMENT_FROM_FILE]
 FILE: device_driver_api.sdoc
 
 [DOCUMENT_FROM_FILE]
