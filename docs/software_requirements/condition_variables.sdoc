@@ -58,6 +58,20 @@ RELATIONS:
   VALUE: ZEP-SYRS-21
 
 [REQUIREMENT]
+UID: ZEP-SRS-21-12
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Condition Variables
+TITLE: Number of threads unblocked by a broadcast
+STATEMENT: >>>
+When all threads waiting on a condition variable are signaled, the Zephyr RTOS shall report the
+number of threads that it unblocked.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-21
+
+[REQUIREMENT]
 UID: ZEP-SRS-21-5
 STATUS: Draft
 TYPE: Functional
@@ -77,7 +91,8 @@ TYPE: Functional
 COMPONENT: Condition Variables
 TITLE: Wait timeout on a condition variable
 STATEMENT: >>>
-When waiting on a condition variable, the thread shall specify a timeout value.
+When a thread waits on a condition variable, the Zephyr RTOS shall accept a timeout that specifies
+the maximum time to wait for the condition variable to be signaled.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -88,9 +103,26 @@ UID: ZEP-SRS-21-7
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Condition Variables
-TITLE: Wait timeout occurence
+TITLE: Wait timeout expiry on a condition variable
 STATEMENT: >>>
-When a timeout occurs while waiting on a condition variable, the thread shall be unblocked and a timeout error shall be returned.
+When the timeout of a thread waiting on a condition variable elapses before the condition variable
+is signaled, the Zephyr RTOS shall unblock the thread and return an error indicating that the wait
+timed out.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-21
+
+[REQUIREMENT]
+UID: ZEP-SRS-21-11
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Condition Variables
+TITLE: Wait on a condition variable without a waiting period
+STATEMENT: >>>
+If a thread waits on a condition variable with a timeout that allows no waiting, then the Zephyr
+RTOS shall return an error indicating that the wait timed out, without releasing the associated
+mutex.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -117,6 +149,20 @@ COMPONENT: Condition Variables
 TITLE: Unblock a waiting thread
 STATEMENT: >>>
 Whenever a thread signals a condition variable, the Zephyr RTOS shall unblock the highest priority thread currently waiting on that condition variable.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-21
+
+[REQUIREMENT]
+UID: ZEP-SRS-21-13
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Condition Variables
+TITLE: Signal without waiting threads
+STATEMENT: >>>
+When a condition variable is signaled while no thread waits on it, the Zephyr RTOS shall not retain
+the signal for threads that wait on the condition variable later.
 <<<
 RELATIONS:
 - TYPE: Parent
