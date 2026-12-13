@@ -25,7 +25,8 @@ TYPE: Functional
 COMPONENT: FIFOs
 TITLE: FIFO cancel waiting thread
 STATEMENT: >>>
-The Zephyr RTOS shall provide a mechanism for the first thread waiting to get and dequeue a data item to return as if the timeout had expired.
+The Zephyr RTOS shall provide a mechanism to cause the highest-priority, longest-waiting thread
+waiting to get an item from a FIFO to return as if its timeout had expired.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -130,6 +131,33 @@ COMPONENT: FIFOs
 TITLE: FIFO peek item at back
 STATEMENT: >>>
 The Zephyr RTOS shall provide a mechanism to peek at the data item at the back of a FIFO.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-24
+
+[REQUIREMENT]
+UID: ZEP-SRS-24-11
+STATUS: Draft
+TYPE: Functional
+COMPONENT: FIFOs
+TITLE: FIFO data item order
+STATEMENT: >>>
+When data items are dequeued from a FIFO, the Zephyr RTOS shall provide them in the order in which
+they were enqueued.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-24
+
+[REQUIREMENT]
+UID: ZEP-SRS-24-12
+STATUS: Draft
+TYPE: Functional
+COMPONENT: FIFOs
+TITLE: FIFO initialization at run time
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism to initialize a FIFO at run time.
 <<<
 RELATIONS:
 - TYPE: Parent
