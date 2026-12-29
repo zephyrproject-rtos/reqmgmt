@@ -52,6 +52,34 @@ RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-31
 
+[REQUIREMENT]
+UID: ZEP-SRS-31-28
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Invalid size of a dynamically allocated buffer
+STATEMENT: >>>
+If the buffer size that results from the requested message size and maximum number of messages is
+zero or cannot be represented, then the Zephyr RTOS shall return an error indicating invalid values.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
+UID: ZEP-SRS-31-29
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Buffer allocation failure
+STATEMENT: >>>
+If the buffer of a message queue cannot be allocated, then the Zephyr RTOS shall return an error
+indicating insufficient memory.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
 [[/SECTION]]
 
 [[SECTION]]
@@ -90,7 +118,7 @@ TYPE: Functional
 COMPONENT: Message Queues
 TITLE: Send timeout
 STATEMENT: >>>
-When sending a message to a message queue, the Zephyr RTOS shall accept a timeout that specifies the maximum time to wait for space to become available.
+When sending a message to the back of a message queue, the Zephyr RTOS shall accept a timeout that specifies the maximum time to wait for space to become available.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -103,10 +131,38 @@ TYPE: Functional
 COMPONENT: Message Queues
 TITLE: Send timeout expiry
 STATEMENT: >>>
-When sending a message to a message queue, the Zephyr RTOS shall return an error indicating that the message was not sent when either of the following conditions is satisfied:
+When sending a message to the back of a message queue, the Zephyr RTOS shall return an error indicating that the message was not sent when either of the following conditions is satisfied:
 
 - the caller is a thread and space does not become available in the message queue within the specified maximum time
 - the caller is an interrupt service routine and no space is available in the message queue
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
+UID: ZEP-SRS-31-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Sending to the front of a full message queue
+STATEMENT: >>>
+If no space is available in a message queue when a message is sent to its front, then the Zephyr
+RTOS shall return an error indicating that the message was not sent, without waiting.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
+UID: ZEP-SRS-31-25
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Delivering a message to a waiting receiver
+STATEMENT: >>>
+When a message is sent to a message queue on which threads are waiting to receive a message, the
+Zephyr RTOS shall deliver the message to the highest-priority, longest-waiting thread.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -172,6 +228,21 @@ RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-31
 
+[REQUIREMENT]
+UID: ZEP-SRS-31-26
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Accepting the message of a waiting sender
+STATEMENT: >>>
+When a message is received from a message queue on which threads are waiting to send a message, the
+Zephyr RTOS shall add the message of the highest-priority, longest-waiting thread to the back of the
+message queue.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
 [[/SECTION]]
 
 [[SECTION]]
@@ -191,13 +262,41 @@ RELATIONS:
   VALUE: ZEP-SYRS-31
 
 [REQUIREMENT]
+UID: ZEP-SRS-31-23
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Peeking at an empty message queue
+STATEMENT: >>>
+If a message queue holds no message when peeking at its front, then the Zephyr RTOS shall return an
+error indicating that no message is available.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
 UID: ZEP-SRS-31-13
 STATUS: Draft
 TYPE: Functional
 COMPONENT: Message Queues
 TITLE: Peeking at a message by index
 STATEMENT: >>>
-The Zephyr RTOS shall provide a mechanism for threads and interrupt service routines to read a message at a specified index of a message queue without removing it.
+The Zephyr RTOS shall provide a mechanism for threads and interrupt service routines to read the message at a specified index, counted from the front of a message queue, without removing it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
+UID: ZEP-SRS-31-24
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Peeking at an index without a message
+STATEMENT: >>>
+If the index specified when peeking at a message queue does not refer to a message that the message
+queue holds, then the Zephyr RTOS shall return an error indicating that no message is available.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -224,6 +323,20 @@ COMPONENT: Message Queues
 TITLE: Purging with blocked senders
 STATEMENT: >>>
 When a message queue is purged, the Zephyr RTOS shall unblock any threads waiting to send a message to that queue and return an error to them indicating that the message was not sent.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-31
+
+[REQUIREMENT]
+UID: ZEP-SRS-31-27
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Message Queues
+TITLE: Purging with blocked receivers
+STATEMENT: >>>
+When a message queue is purged, the Zephyr RTOS shall unblock any threads waiting to receive a
+message from that queue and return an error to them indicating that no message was received.
 <<<
 RELATIONS:
 - TYPE: Parent
