@@ -223,6 +223,21 @@ RELATIONS:
   VALUE: ZEP-SYRS-15
 
 [REQUIREMENT]
+UID: ZEP-SRS-34-27
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Multi Core
+TITLE: Halting a thread executing on another CPU
+STATEMENT: >>>
+When a thread that is executing on another CPU is suspended or aborted, the Zephyr RTOS shall not return from the operation until the target thread has stopped executing.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-2
+- TYPE: Parent
+  VALUE: ZEP-SYRS-15
+
+[REQUIREMENT]
 UID: ZEP-SRS-34-12
 STATUS: Draft
 TYPE: Functional
