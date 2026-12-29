@@ -186,6 +186,21 @@ RELATIONS:
   VALUE: ZEP-SYRS-9
 
 [REQUIREMENT]
+UID: ZEP-SRS-9-42
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Memory slab invalid configuration
+STATEMENT: >>>
+If a memory slab is initialized at run time with a block size that is zero, with a block size or a
+memory region that is not aligned to the size of a pointer, or with a total size that cannot be
+represented, then the Zephyr RTOS shall return an error indicating invalid values.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
 UID: ZEP-SRS-9-14
 STATUS: Draft
 TYPE: Functional
@@ -193,6 +208,20 @@ COMPONENT: Memory Objects
 TITLE: Memory slab block allocation
 STATEMENT: >>>
 The Zephyr RTOS shall provide a mechanism to allocate a fixed-size block from a memory slab, accepting a timeout that specifies the maximum time to wait for a free block.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-43
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Memory slab block exclusivity
+STATEMENT: >>>
+The Zephyr RTOS shall not allocate a block of a memory slab again before that block has been
+released.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -219,6 +248,20 @@ COMPONENT: Memory Objects
 TITLE: Memory slab block free
 STATEMENT: >>>
 The Zephyr RTOS shall provide a mechanism to release a previously allocated block back to its memory slab.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-44
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Memory slab block handover to a waiting thread
+STATEMENT: >>>
+When a block is released to a memory slab on which threads are waiting to allocate a block, the
+Zephyr RTOS shall give the block to the highest-priority, longest-waiting thread.
 <<<
 RELATIONS:
 - TYPE: Parent
