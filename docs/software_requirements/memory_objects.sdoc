@@ -249,3 +249,317 @@ The Zephyr RTOS shall provide a mechanism to obtain the set of heaps that were d
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-9
+
+[[SECTION]]
+TITLE: Multi-heap groups
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-30
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap group creation
+STATEMENT: >>>
+Where the multi-heap service is enabled, the Zephyr RTOS shall provide a mechanism to create a heap group
+whose allocations are directed by a caller-supplied selection function.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-31
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Adding a heap to a heap group
+STATEMENT: >>>
+Where the multi-heap service is enabled, the Zephyr RTOS shall provide a mechanism to add a heap, together
+with caller-supplied data, to a heap group at run time.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-54
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap group capacity
+STATEMENT: >>>
+Where the multi-heap service is enabled, the Zephyr RTOS shall support at least eight heaps in a heap group.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-55
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap group allocation
+STATEMENT: >>>
+Where the multi-heap service is enabled, the Zephyr RTOS shall provide a mechanism to allocate a block of
+memory from a heap group.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-32
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap group allocation through the selection function
+STATEMENT: >>>
+Where the multi-heap service is enabled, when allocating from a heap group, the Zephyr RTOS shall obtain the
+block through the caller-supplied selection function, which selects the
+serving heap and performs the allocation using the per-allocation
+configuration data.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-33
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap group aligned allocation
+STATEMENT: >>>
+Where the multi-heap service is enabled, the Zephyr RTOS shall provide a mechanism to allocate a block of
+memory from a heap group with a requested alignment.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-34
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap group block release
+STATEMENT: >>>
+Where the multi-heap service is enabled, the Zephyr RTOS shall provide a mechanism to release a block
+allocated from a heap group back to the heap it was allocated from.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-35
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap group reallocation
+STATEMENT: >>>
+Where the multi-heap service is enabled, the Zephyr RTOS shall provide a mechanism to resize a block
+allocated from a heap group while preserving its contents up to the
+smaller of the old and new sizes.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-56
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap group reallocation across heaps
+STATEMENT: >>>
+Where the multi-heap service is enabled, when a heap group block cannot be resized on the heap that holds
+it, the Zephyr RTOS shall attempt to allocate a replacement block through
+the selection function, copy the contents and release the original block.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-57
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap group resize without a block
+STATEMENT: >>>
+Where the multi-heap service is enabled, if a heap group resize request passes no block, then the Zephyr
+RTOS shall allocate a new block.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-58
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap group resize to size zero
+STATEMENT: >>>
+Where the multi-heap service is enabled, if a heap group resize request passes a size of zero, then the
+Zephyr RTOS shall release the block without allocating a new one.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Shared memory pool
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-36
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Shared memory pool initialization
+STATEMENT: >>>
+Where the shared memory pool is enabled, the Zephyr RTOS shall provide a mechanism to initialize the shared
+memory pool from which memory with specified capability attributes can be
+allocated.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-59
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Shared memory pool repeated initialization
+STATEMENT: >>>
+Where the shared memory pool is enabled, if the pool is initialized more than once, then the Zephyr RTOS
+shall return an error indicating the pool is already initialized.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-37
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Adding a region to the shared memory pool
+STATEMENT: >>>
+Where the shared memory pool is enabled, the Zephyr RTOS shall provide a mechanism to add a memory region
+with an associated capability attribute to the shared memory pool at run
+time.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-60
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Adding an invalid region to the shared memory pool
+STATEMENT: >>>
+Where the shared memory pool is enabled, if a memory region with an invalid capability attribute or an
+unusable address range is added to the pool, then the Zephyr RTOS shall
+return an error indicating invalid values.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-61
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Adding a region to a full shared memory pool
+STATEMENT: >>>
+Where the shared memory pool is enabled, if a memory region is added to the pool when no capacity remains
+for another region, then the Zephyr RTOS shall return an error indicating
+that no memory is available.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-38
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Shared memory pool allocation by attribute
+STATEMENT: >>>
+Where the shared memory pool is enabled, when allocating from the pool, the Zephyr RTOS shall provide memory
+from a region whose capability attribute matches the requested attribute.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-62
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Shared memory pool allocation failure
+STATEMENT: >>>
+Where the shared memory pool is enabled, when no memory with the requested capability attribute can be
+allocated, the Zephyr RTOS shall report that the allocation failed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-39
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Shared memory pool aligned allocation
+STATEMENT: >>>
+Where the shared memory pool is enabled, the Zephyr RTOS shall provide a mechanism to allocate memory with a
+specified capability attribute from the shared memory pool with a
+requested alignment.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-40
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Shared memory pool reallocation
+STATEMENT: >>>
+Where the shared memory pool is enabled, the Zephyr RTOS shall provide a mechanism to resize memory
+allocated from the shared memory pool, providing any replacement memory
+from regions matching the specified capability attribute and preserving
+the contents up to the smaller of the old and new sizes.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-41
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Shared memory pool free
+STATEMENT: >>>
+Where the shared memory pool is enabled, the Zephyr RTOS shall provide a mechanism to release memory
+allocated from the shared memory pool.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[[/SECTION]]
