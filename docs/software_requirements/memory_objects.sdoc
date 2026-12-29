@@ -249,3 +249,185 @@ The Zephyr RTOS shall provide a mechanism to obtain the set of heaps that were d
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-19
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap usage statistics
+STATEMENT: >>>
+Where heap runtime statistics are enabled, the Zephyr RTOS shall provide a mechanism to query the amounts of currently allocated and free memory in a heap and the maximum amount of memory that has been allocated from it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-20
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Resetting the heap allocation maximum
+STATEMENT: >>>
+Where heap runtime statistics are enabled, the Zephyr RTOS shall provide a mechanism to reset the recorded maximum amount of allocated memory of a heap to the amount currently allocated.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-21
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Largest contiguous free block
+STATEMENT: >>>
+Where heap runtime statistics are enabled, the Zephyr RTOS shall provide a mechanism to query the size of the largest contiguous free block in a heap.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Allocated heap block usable size
+STATEMENT: >>>
+The Zephyr RTOS shall provide a mechanism to query the usable size of an allocated heap block.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-23
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Registering a heap event listener
+STATEMENT: >>>
+Where heap event notification is enabled, the Zephyr RTOS shall provide a mechanism to register a listener for the memory events of a designated heap.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-24
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Unregistering a heap event listener
+STATEMENT: >>>
+Where heap event notification is enabled, the Zephyr RTOS shall provide a mechanism to unregister a previously registered heap event listener.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-25
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap allocation event notification
+STATEMENT: >>>
+When memory is allocated from a heap for which a listener is registered, the Zephyr RTOS shall notify the registered listeners of the allocation.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-63
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap release event notification
+STATEMENT: >>>
+When memory is released to a heap for which a listener is registered, the Zephyr RTOS shall notify the registered listeners of the release.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-64
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap resize event notification
+STATEMENT: >>>
+When the memory region of a heap for which a listener is registered is resized, the Zephyr RTOS shall notify the registered listeners of the change in the heap's bounds.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-26
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Double free detection
+STATEMENT: >>>
+Where heap hardening at the basic level or higher is enabled, if a heap block that is not currently allocated is released, then the Zephyr RTOS shall report a fatal error.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-65
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Released block corruption detection
+STATEMENT: >>>
+Where heap hardening at the basic level or higher is enabled, if corruption of a heap block's size metadata is detected when the block is released, then the Zephyr RTOS shall report a fatal error.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-27
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap metadata consistency checking
+STATEMENT: >>>
+Where heap hardening at the moderate level or higher is enabled, if an inconsistency in the heap's free list linkage or in neighboring block size metadata is detected during an allocation or release operation, then the Zephyr RTOS shall report a fatal error.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-28
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Heap block overflow detection
+STATEMENT: >>>
+Where heap hardening at the full level or higher is enabled, if a write beyond the end of an allocated heap block is detected when the block is released, resized, or its size is queried, then the Zephyr RTOS shall report a fatal error.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-66
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Complete heap validation
+STATEMENT: >>>
+Where heap hardening at the extreme level is enabled, if the validation of the complete heap structure performed after an allocation or release operation detects corruption, then the Zephyr RTOS shall report a fatal error.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
