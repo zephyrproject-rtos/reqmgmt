@@ -249,3 +249,16 @@ The Zephyr RTOS shall provide a mechanism to obtain the set of heaps that were d
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-9
+
+[REQUIREMENT]
+UID: ZEP-SRS-9-19
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Memory Objects
+TITLE: Unregistering inspected kernel objects in released memory
+STATEMENT: >>>
+Where eviction of kernel objects on memory release is enabled, the Zephyr RTOS shall unregister from kernel object inspection the registered kernel objects located in memory released to a kernel heap.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-9
