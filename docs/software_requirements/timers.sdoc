@@ -245,3 +245,99 @@ Where timer observers are enabled, the Zephyr RTOS shall provide a mechanism to 
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-18
+
+[REQUIREMENT]
+UID: ZEP-SRS-4-19
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Timers
+TITLE: Timer restart
+STATEMENT: >>>
+When a running timer is started, the Zephyr RTOS shall cancel the pending expiration of the timer
+and start it with the new duration and period.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-18
+
+[REQUIREMENT]
+UID: ZEP-SRS-4-20
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Timers
+TITLE: Timer start with an unlimited duration
+STATEMENT: >>>
+If a timer is started with a duration that never elapses, then the Zephyr RTOS shall leave the timer
+in its current state.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-18
+
+[REQUIREMENT]
+UID: ZEP-SRS-4-21
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Timers
+TITLE: One-shot timer expiration
+STATEMENT: >>>
+When a timer that was started without a period expires, the Zephyr RTOS shall stop the timer.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-18
+
+[REQUIREMENT]
+UID: ZEP-SRS-4-22
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Timers
+TITLE: Periodic timer expiration
+STATEMENT: >>>
+When a timer that was started with a period expires, the Zephyr RTOS shall schedule the next
+expiration of the timer one period later.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-18
+
+[REQUIREMENT]
+UID: ZEP-SRS-4-23
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Timers
+TITLE: Stopping a timer that is not running
+STATEMENT: >>>
+If a timer that is not running is stopped, then the Zephyr RTOS shall leave the timer unchanged
+without calling its stop function.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-18
+
+[REQUIREMENT]
+UID: ZEP-SRS-4-24
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Timers
+TITLE: Timer expiration count after stop
+STATEMENT: >>>
+When a running timer is stopped, the Zephyr RTOS shall preserve the timer's expiration count.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-18
+
+[REQUIREMENT]
+UID: ZEP-SRS-4-25
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Timers
+TITLE: Timer synchronization result
+STATEMENT: >>>
+When a thread that synchronized to a timer resumes, the Zephyr RTOS shall report the timer's
+expiration count to the thread.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-18
