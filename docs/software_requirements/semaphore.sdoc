@@ -256,6 +256,20 @@ RELATIONS:
   VALUE: ZEP-SYRS-14
 
 [REQUIREMENT]
+UID: ZEP-SRS-5-25
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Semaphore
+TITLE: Poll events of a semaphore after reset
+STATEMENT: >>>
+When a semaphore is reset, the Zephyr RTOS shall leave unchanged the wait of each thread that
+waits on a poll event for that semaphore.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-14
+
+[REQUIREMENT]
 UID: ZEP-SRS-5-18
 STATUS: Draft
 TYPE: Functional
