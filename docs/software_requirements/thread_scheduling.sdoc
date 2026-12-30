@@ -268,6 +268,21 @@ RELATIONS:
   VALUE: ZEP-SYRS-16
 
 [REQUIREMENT]
+UID: ZEP-SRS-2-33
+STATUS: Draft
+TYPE: Functional
+COMPONENT: Thread Scheduling
+TITLE: Waiting in an interrupt service routine
+STATEMENT: >>>
+If a kernel service called from an interrupt service routine has to wait on a kernel object, then the Zephyr RTOS shall raise a fatal error.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ZEP-SYRS-16
+- TYPE: Parent
+  VALUE: ZEP-SYRS-5
+
+[REQUIREMENT]
 UID: ZEP-SRS-2-20
 STATUS: Draft
 TYPE: Functional
